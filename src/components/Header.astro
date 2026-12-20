@@ -117,7 +117,8 @@ const cur = (href: string) => (href === route ? { 'aria-current': 'page' } : {})
   const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
   let closeTimer: number | undefined;
 
-  function setOpen(item: HTMLElement, open: boolean) {
+  function setOpen(item: HTMLElement, open: boolean, byHover = false) {
+    item.toggleAttribute('data-hover-open', open && byHover);
     const btn = item.querySelector<HTMLButtonElement>('.menu-toggle')!;
     const panel = item.querySelector<HTMLElement>('.mega')!;
     btn.setAttribute('aria-expanded', String(open));
@@ -129,18 +130,20 @@ const cur = (href: string) => (href === route ? { 'aria-current': 'page' } : {})
   for (const item of items) {
     const btn = item.querySelector<HTMLButtonElement>('.menu-toggle')!;
     btn.addEventListener('click', () => {
-      const open = btn.getAttribute('aria-expanded') !== 'true';
+      // A menu opened by hovering stays open when its button is clicked (the click pins it).
+      const open = item.hasAttribute('data-hover-open') || btn.getAttribute('aria-expanded') !== 'true';
       closeAll(item);
       setOpen(item, open);
     });
     item.addEventListener('pointerenter', (e) => {
       if (e.pointerType !== 'mouse' || !finePointer.matches) return;
       window.clearTimeout(closeTimer);
+      if (btn.getAttribute('aria-expanded') === 'true') return;
       closeAll(item);
-      setOpen(item, true);
+      setOpen(item, true, true);
     });
     item.addEventListener('pointerleave', (e) => {
-      if (e.pointerType !== 'mouse') return;
+      if (e.pointerType !== 'mouse' || !item.hasAttribute('data-hover-open')) return;
       closeTimer = window.setTimeout(() => setOpen(item, false), 180);
     });
     item.addEventListener('focusout', (e) => {

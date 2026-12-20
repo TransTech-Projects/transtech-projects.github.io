@@ -16,7 +16,9 @@
     "check:dist": "node tools/check-dist.mjs",
     "validate:html": "html-validate \"dist/**/*.html\"",
     "test": "playwright test",
-    "lighthouse": "node tools/lighthouse.mjs"
+    "lighthouse": "node tools/lighthouse.mjs",
+    "test:images": "node tools/test-images.mjs ../ttpl-capture/extracted",
+    "check": "npm run check:dist && npm run validate:html && npm test"
   },
   "dependencies": {
     "@fontsource-variable/archivo": "^5.3.1",

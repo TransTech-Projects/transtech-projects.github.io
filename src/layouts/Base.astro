@@ -9,7 +9,7 @@ import Lightbox from '../components/Lightbox.astro';
 import { url, IS_PREVIEW, site, mediaSrc } from '../lib/content';
 import { getImage } from 'astro:assets';
 
-type Props = { title: string; description: string; route: string; sheetTitle?: string; ogImage?: string };
+type Props = { title: string; description: string; route: string; sheetTitle?: string[]; ogImage?: string };
 const { title, description, route, sheetTitle, ogImage } = Astro.props as Props;
 const OFFICIAL = 'https://www.transtechprojects.com';
 const og = ogImage ? await getImage({ src: mediaSrc(ogImage).src, width: 1200, format: 'jpg', quality: 80 }) : null;

@@ -2,7 +2,7 @@
 import { site, url, imgHtml, nav } from '../lib/content';
 import { MENUS } from '../lib/nav';
 
-const { sheetTitle } = Astro.props as { sheetTitle?: string };
+const { sheetTitle } = Astro.props as { sheetTitle?: string[] };
 const b = site.brand;
 const logoLight = await imgHtml(b.logoLight, { sizes: '8rem', trim: true, cls: 'logo logo--light', alt: 'Trans Tech Projects Pvt. Ltd., an ISO 9001:2015 company' });
 const logoDark = await imgHtml(b.logoBanner, { sizes: '8rem', trim: true, cls: 'logo logo--dark', alt: 'Trans Tech Projects Pvt. Ltd., an ISO 9001:2015 company' });
@@ -60,7 +60,7 @@ const year = 2026;
     </nav>
     <div class="tb-cell tb-legal">
       <p>© Copyright <span data-year>{year}</span> All Rights Reserved. Powered by : <a href={url(site.footer.companyHref)}>{site.footer.company}</a></p>
-      {sheetTitle && <p class="tb-sheet" aria-hidden="true">{sheetTitle}</p>}
+      {sheetTitle && <p class="tb-sheet" aria-hidden="true">{sheetTitle.map((t, i) => <>{i > 0 && <span class="sep"> – </span>}<span>{t}</span></>)}</p>}
     </div>
   </div>
 </footer>

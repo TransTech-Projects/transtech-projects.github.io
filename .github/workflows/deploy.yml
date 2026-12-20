@@ -46,8 +46,32 @@ jobs:
         with:
           path: dist
 
-  deploy:
+  test:
     needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Build (preview mode, local base path)
+        env:
+          PUBLIC_SITE_MODE: preview
+        run: npm run build
+      - run: npx playwright install --with-deps firefox webkit
+      - name: Playwright (Chrome, Pixel 7, Firefox, WebKit, iPhone)
+        run: npx playwright test
+      - if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: playwright-results
+          path: test-results/
+          retention-days: 7
+
+  deploy:
+    needs: [build, test]
     runs-on: ubuntu-latest
     environment:
       name: github-pages
@@ -55,3 +79,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+
+  live-check:
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Parity and smoke tests against the deployed preview
+        env:
+          BASE_URL: ${{ needs.build.outputs.base_url }}
+        run: npx playwright test --project=chrome -g "parity|render cleanly|404|noindex"

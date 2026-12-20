@@ -96,7 +96,9 @@ export async function imgHtml(id: string, o: ImgOpts): Promise<string> {
   const { src, width, height } = mediaSrc(id, o.trim);
   const cap = Math.min(width, o.maxWidth ?? 2048);
   const widths = [...new Set([...WIDTHS.filter((w) => w < cap), cap])];
-  const r = await getImage({ src, widths, format: 'webp', quality: 82 });
+  // Small PNG graphics (button artwork, badges with text) stay lossless; everything else is WebP.
+  const lossless = /\.png$/i.test(mediaSrc(id).entry.file) && width * height < 60_000;
+  const r = await getImage({ src, widths, format: lossless ? 'png' : 'webp', quality: 86 });
   const alt = o.alt ?? altFor(id);
   const lazy = o.priority ? 'eager' : (o.loading ?? 'lazy');
   return `<img src="${r.src}" srcset="${r.srcSet.attribute}" sizes="${o.sizes}" width="${width}" height="${height}" alt="${escAttr(alt)}" loading="${lazy}" decoding="async"${o.priority ? ' fetchpriority="high"' : ''} data-media="${id}"${o.cls ? ` class="${o.cls}"` : ''}>`;

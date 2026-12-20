@@ -39,7 +39,7 @@ const gallery = await Promise.all(page.gallery.map(async (g) => ({
 const quotes = isTestimonial ? testimonials(page.html) : [];
 const ogImage = page.aside[0]?.id ?? page.gallery[0]?.id ?? page.inlineImages[0];
 ---
-<Base title={documentTitle(page)} description={description(page)} route={page.route} sheetTitle={isHome ? undefined : sub ? `${title} – ${sub}` : title} ogImage={ogImage}>
+<Base title={documentTitle(page)} description={description(page)} route={page.route} sheetTitle={isHome ? undefined : sub ? [title, sub] : [title]} ogImage={ogImage}>
   {isHome ? (
     <Home page={page} />
   ) : (
