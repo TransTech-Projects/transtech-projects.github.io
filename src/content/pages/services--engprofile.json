@@ -1,0 +1,47 @@
+{
+ "route": "/services/engprofile",
+ "slug": "services--engprofile",
+ "section": "services",
+ "bannerLines": [
+  "DETAIL",
+  "ENGINEERING"
+ ],
+ "banner": "DETAIL ENGINEERING",
+ "originalPageClass": "Services",
+ "sidebar": {
+  "heading": "SERVICES",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/services"
+   },
+   {
+    "label": "MES & Software",
+    "href": "/services/software"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/services/detailengineering"
+   },
+   {
+    "label": "Modular Skids Design",
+    "href": "/services/modular"
+   },
+   {
+    "label": "3D Modeling & Drafting",
+    "href": "/services/modeling"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "heading": "Experience Profile",
+ "html": "<h2>Instrumentation &amp; Electrical</h2><ul><li class=\"project\"><p>Detail Engineering of Lube Oil Re-refining Plant for Project at Puerto Rico</p><p class=\"spec\">Client: Chemical Engineering Partners Inc., USA</p></li><li class=\"project\"><p>Detail Engineering of Lube Oil Re-refining Plant at Israel</p><p class=\"spec\">Client: Chemical Engineering Partners Inc., USA</p></li><li class=\"project\"><p>Detail Engineering of Solvent Recovery System consisting of Distillation Columns &amp; Thin Film Evaporator for a project at Malaysia</p><p class=\"spec\">Client: Techno Force Ltd., Nashik, India</p></li><li class=\"project\"><p>Detail Engineering of Solvent Recovery System consisting of Distillation Columns</p><p class=\"spec\">Client: Kimia Zue Huat, Penang, Malaysia</p></li><li class=\"project\"><p>Detail Engineering of NSD Bar Project for plants at Himachal Pradesh &amp; Bhuj.</p><p class=\"spec\">Client: Hindustan Lever Ltd., Pune</p></li></ul><h2>Process &amp; Mechanical</h2><ul><li class=\"project\"><p>Detail Engineering of Cooling Tower Skid</p><p class=\"spec\">Client: Chemical Engineering Partners Inc., USA</p></li><li class=\"project\"><p>Extended basic engineering package for a multi-purpose batch plant</p><p class=\"spec\">Client: Alkyl Amines Ltd., Pune</p></li><li class=\"project\"><p>Extended basic engineering package for a hydrogen recovery plant</p><p class=\"spec\">Client: Alkyl Amines Ltd., Pune</p></li><li class=\"project\"><p>Extended basic engineering package for a Ammonia recovery &amp; Scrubbing System</p><p class=\"spec\">Client: Alkyl Amines Ltd., Pune</p></li><li class=\"project\"><p>Detail Engineering for a Cobalt Salts manufacturing plant</p><p class=\"spec\">Client: Conic Metals Ltd., Mumbai</p></li><li class=\"project\"><p>Assistance in Detail Engineering</p><p class=\"spec\">Client: Centuri Enka Ltd., Pune</p></li><li class=\"project\"><p>Design of Heat exchangers for Fatty acid plant &amp; solvent recovery system</p><p class=\"spec\">Client: Hindustan Lever Ltd., Pune</p></li></ul><h2>Factory Automation</h2><ul><li class=\"project\"><p>Development of concept, instrumentation, PLC / HMI programming, for a drum cleaning, washing &amp; handling system.</p><p class=\"spec\">Customer: US Based System Integrator</p><p class=\"spec\">PLC : AB Control Logix, HMI: Panelview 1000</p></li></ul>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

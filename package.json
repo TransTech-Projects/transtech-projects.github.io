@@ -1,0 +1,33 @@
+{
+  "name": "transtech-website",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Redesign of transtechprojects.com (Trans Tech Projects Pvt. Ltd.)",
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "serve": "node tools/pages-server.mjs",
+    "import": "node tools/import-capture.mjs",
+    "expected": "node tools/extract-expected.mjs",
+    "check:dist": "node tools/check-dist.mjs",
+    "validate:html": "html-validate \"dist/**/*.html\"",
+    "test": "playwright test",
+    "lighthouse": "node tools/lighthouse.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "astro": "^7.5.2",
+    "sharp": "^0.35.6"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.1",
+    "cheerio": "^1.2.0",
+    "html-validate": "^11.30.0",
+    "lighthouse": "^13.9.1"
+  }
+}

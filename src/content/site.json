@@ -1,0 +1,351 @@
+{
+ "nav": [
+  {
+   "label": "HOME",
+   "href": "/"
+  },
+  {
+   "label": "ABOUT US",
+   "href": "/about"
+  },
+  {
+   "label": "SERVICES",
+   "href": "/services"
+  },
+  {
+   "label": "PRODUCTS",
+   "href": "/products"
+  },
+  {
+   "label": "CUSTOMERS",
+   "href": "/customers"
+  },
+  {
+   "label": "OFFSHORE MODEL",
+   "href": "/offshore"
+  },
+  {
+   "label": "CAREERS",
+   "href": "/careers"
+  },
+  {
+   "label": "CONTACT US",
+   "href": "/contact"
+  }
+ ],
+ "shortcuts": [
+  {
+   "href": "/services",
+   "label": "Industrial Automation",
+   "lines": [
+    "Industrial",
+    "Automation"
+   ],
+   "icon": "ea2655e6082b",
+   "iconDark": "98c46a0b8f5b"
+  },
+  {
+   "href": "/services/software",
+   "label": "MES & Software",
+   "lines": [
+    "MES &",
+    "Software"
+   ],
+   "icon": "be44ff4931b0",
+   "iconDark": "e69a9cc9231c"
+  },
+  {
+   "href": "/services/detailengineering",
+   "label": "Detail Engineering",
+   "lines": [
+    "Detail",
+    "Engineering"
+   ],
+   "icon": "83120d4b5c2a",
+   "iconDark": "e0b5b724e9a3"
+  },
+  {
+   "href": "/services/modular",
+   "label": "Modular Skids Design",
+   "lines": [
+    "Modular Skids",
+    "Design"
+   ],
+   "icon": "0bbfaea2bcfa",
+   "iconDark": "28f8afe67dc6"
+  },
+  {
+   "href": "/services/modeling",
+   "label": "3D Modeling & Drafting",
+   "lines": [
+    "3D Modeling &",
+    "Drafting"
+   ],
+   "icon": "301f0950e8ce",
+   "iconDark": "b33e807969f9"
+  },
+  {
+   "href": "/products",
+   "label": "Scrubbing Systems",
+   "lines": [
+    "Scrubbing",
+    "Systems"
+   ],
+   "icon": "634fe4a08584",
+   "iconDark": "0c59a81fe98f"
+  }
+ ],
+ "contactDetails": [
+  {
+   "heading": "ADDRESS",
+   "lines": [
+    "Plot No.17, Sr .No.13, Near Bramha Chaitnya Society, Vidnyan Nagar Road, Bavdhan, Pune, Maharashtra - 411021, INDIA."
+   ]
+  },
+  {
+   "heading": "TELEPHONE",
+   "lines": [
+    "+ 91-8983002534,",
+    "+ 91-8983008534,",
+    "+ 91-8446008660"
+   ]
+  },
+  {
+   "heading": "E-Mail",
+   "lines": [
+    "info@transtechprojects.com"
+   ]
+  }
+ ],
+ "footer": {
+  "text": "© Copyright 2026 All Rights Reserved. Powered by :",
+  "company": "Trans Tech Projects Pvt. Ltd.",
+  "companyHref": "/"
+ },
+ "brand": {
+  "logoLight": "cfb558933a06",
+  "logoBanner": "f7188643f0af",
+  "logoBannerDark": "f7188643f0af",
+  "emblemLight": "91203d7d33f7",
+  "emblemDark": "6d7468b812a6",
+  "ignition": "a21f3b60a947",
+  "sun": "82f9ee113f32",
+  "menu": "92a7f44d7009",
+  "menuDark": "c1bb4b653ca1",
+  "navLogoDark": "f7188643f0af"
+ },
+ "homeSidebar": {
+  "heading": "SUCCESS STORIES",
+  "links": [
+   {
+    "label": "Control System Integrator",
+    "href": "/success"
+   },
+   {
+    "label": "Modular Skid Manufacturer",
+    "href": "/success/modularskid"
+   },
+   {
+    "label": "Engineering Firm",
+    "href": "/success/engineeringfirm"
+   },
+   {
+    "label": "Chemical Manufacturing Plant",
+    "href": "/success/manufacturingplant"
+   },
+   {
+    "label": "Scrubbing System",
+    "href": "/success/scrubbingsystem"
+   },
+   {
+    "label": "Testimonials",
+    "href": "/testimonial"
+   }
+  ]
+ },
+ "sections": {
+  "home": {
+   "heading": "SUCCESS STORIES",
+   "links": [
+    {
+     "label": "Control System Integrator",
+     "href": "/success"
+    },
+    {
+     "label": "Modular Skid Manufacturer",
+     "href": "/success/modularskid"
+    },
+    {
+     "label": "Engineering Firm",
+     "href": "/success/engineeringfirm"
+    },
+    {
+     "label": "Chemical Manufacturing Plant",
+     "href": "/success/manufacturingplant"
+    },
+    {
+     "label": "Scrubbing System",
+     "href": "/success/scrubbingsystem"
+    },
+    {
+     "label": "Testimonials",
+     "href": "/testimonial"
+    }
+   ]
+  },
+  "about": {
+   "heading": "ABOUT US",
+   "links": [
+    {
+     "label": "About Company History",
+     "href": "/about"
+    },
+    {
+     "label": "Software Tools",
+     "href": "/about/softwaretools"
+    },
+    {
+     "label": "Quality",
+     "href": "/about/quality"
+    }
+   ]
+  },
+  "services": {
+   "heading": "SERVICES",
+   "links": [
+    {
+     "label": "Industrial Automation",
+     "href": "/services"
+    },
+    {
+     "label": "MES & Software",
+     "href": "/services/software"
+    },
+    {
+     "label": "Detail Engineering",
+     "href": "/services/detailengineering"
+    },
+    {
+     "label": "Modular Skids Design",
+     "href": "/services/modular"
+    },
+    {
+     "label": "3D Modeling & Drafting",
+     "href": "/services/modeling"
+    }
+   ]
+  },
+  "products": {
+   "heading": "PRODUCTS",
+   "links": [
+    {
+     "label": "Scrubbing System",
+     "href": "/products"
+    },
+    {
+     "label": "Column Internals",
+     "href": "/products/columninternals"
+    },
+    {
+     "label": "Control Panels",
+     "href": "/products/controlpanels"
+    }
+   ]
+  },
+  "customers": {
+   "heading": "CUSTOMERS",
+   "links": [
+    {
+     "label": "Equipment & Systems Manufacturers",
+     "href": "/customers"
+    },
+    {
+     "label": "System Integrators",
+     "href": "/customers/systemintegrators"
+    },
+    {
+     "label": "Engineering & Consulting Companies",
+     "href": "/customers/consultingcompanies"
+    },
+    {
+     "label": "IT Firms",
+     "href": "/customers/itfirms"
+    }
+   ]
+  },
+  "showcase": {
+   "heading": "SHOWCASE",
+   "links": [
+    {
+     "label": "Industrial Automation",
+     "href": "/showcase"
+    },
+    {
+     "label": "3D Modeling & Piping",
+     "href": "/showcase/showmodeling"
+    },
+    {
+     "label": "Detail Engineering",
+     "href": "/showcase/showdetailengineering"
+    },
+    {
+     "label": "Custom Design",
+     "href": "/showcase/showcoustomdesign"
+    },
+    {
+     "label": "Scrubbing System",
+     "href": "/showcase/showscrubbingsystem"
+    },
+    {
+     "label": "Column Internals",
+     "href": "/showcase/showcolumninternals"
+    }
+   ]
+  },
+  "offshore": {
+   "heading": "",
+   "links": []
+  },
+  "careers": {
+   "heading": "",
+   "links": []
+  },
+  "success": {
+   "heading": "SUCCESS STORIES",
+   "links": [
+    {
+     "label": "Control System Integrator",
+     "href": "/success"
+    },
+    {
+     "label": "Modular Skid Manufacturer",
+     "href": "/success/modularskid"
+    },
+    {
+     "label": "Engineering Firm",
+     "href": "/success/engineeringfirm"
+    },
+    {
+     "label": "Chemical Manufacturing Plant",
+     "href": "/success/manufacturingplant"
+    },
+    {
+     "label": "Scrubbing System",
+     "href": "/success/scrubbingsystem"
+    }
+   ]
+  },
+  "testimonial": {
+   "heading": "",
+   "links": []
+  }
+ },
+ "strings": {
+  "showcase": "SHOWCASE",
+  "tagline": [
+   "AUTOMATION",
+   "ENGINEERING",
+   "DRAFTING"
+  ]
+ }
+}

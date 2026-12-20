@@ -1,0 +1,47 @@
+{
+ "route": "/success/modularskid",
+ "slug": "success--modularskid",
+ "section": "success",
+ "bannerLines": [
+  "SUCCESS",
+  "STORIES"
+ ],
+ "banner": "SUCCESS STORIES",
+ "originalPageClass": "Success",
+ "sidebar": {
+  "heading": "SUCCESS STORIES",
+  "links": [
+   {
+    "label": "Control System Integrator",
+    "href": "/success"
+   },
+   {
+    "label": "Modular Skid Manufacturer",
+    "href": "/success/modularskid"
+   },
+   {
+    "label": "Engineering Firm",
+    "href": "/success/engineeringfirm"
+   },
+   {
+    "label": "Chemical Manufacturing Plant",
+    "href": "/success/manufacturingplant"
+   },
+   {
+    "label": "Scrubbing System",
+    "href": "/success/scrubbingsystem"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "heading": "Modular Skid Manufacturer",
+ "html": "<p>A global Modular Skid OEM approached us for providing support on their projects.</p><p>We have now been working with the same client for past many years as their own team.</p><p>We have been providing following services</p><ul><li>3D Modeling of Skids</li><li>Piping Spool Drawings</li><li>Support and Structural Frame Drawings</li><li>Instrument Datasheets</li><li>Instrument Location Drawings</li><li>PLC / MCC Panel Design with Wiring Drawings</li><li>PLC &amp; HMI Programming</li><li>Operation &amp; Maintenance Manual</li></ul><p>For few occasions our programmers visited sites in Africa, Asia Pacific Region for start-up assistance.</p><p>Our cost effective services have helped them to become competitive in terms of costs &amp; turnaround.</p>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

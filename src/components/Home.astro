@@ -1,0 +1,146 @@
+---
+import Icon from './Icon.astro';
+import { site, url, imgHtml, pageByRoute, testimonials, type Page } from '../lib/content';
+import { idByFile } from '../lib/page';
+
+const { page } = Astro.props as { page: Page };
+const b = site.brand;
+const home = page.home!;
+
+// hero
+const heroMain = await imgHtml(idByFile('process-skid.jpg'), { sizes: '(min-width: 64rem) 40vw, 90vw', priority: true, cls: 'main' });
+const heroUnder = await imgHtml(idByFile('tt-de-03.jpg'), { sizes: '(min-width: 64rem) 45vw, 100vw', alt: '', cls: 'underlay', maxWidth: 1600 });
+const tbLogo = (await imgHtml(b.logoLight, { sizes: '12rem', trim: true, cls: 'logo logo--light', alt: 'Trans Tech Projects Pvt. Ltd., an ISO 9001:2015 company' }))
+  + (await imgHtml(b.logoBanner, { sizes: '12rem', trim: true, cls: 'logo logo--dark', alt: 'Trans Tech Projects Pvt. Ltd., an ISO 9001:2015 company' }));
+const tbEmblem = (await imgHtml(b.emblemLight, { sizes: '6rem', trim: true, cls: 'tb-emblem-light' })) + (await imgHtml(b.emblemDark, { sizes: '6rem', trim: true, cls: 'tb-emblem-dark' }));
+const tbIgnition = await imgHtml(b.ignition, { sizes: '5.5rem' });
+const services = await Promise.all(site.shortcuts.map(async (s) => ({
+  ...s,
+  icons: (await imgHtml(s.icon, { sizes: '2.6rem', alt: '', cls: 'ico-light' })) + (await imgHtml(s.iconDark, { sizes: '2.6rem', alt: '', cls: 'ico-dark' })),
+})));
+
+// welcome
+const office = await imgHtml(idByFile('o1.jpg'), { sizes: '(min-width: 64rem) 28rem, 90vw' });
+const celebrateEmblem = (await imgHtml(b.emblemLight, { sizes: '7.5rem', trim: true, cls: 'tb-emblem-light' })) + (await imgHtml(b.emblemDark, { sizes: '7.5rem', trim: true, cls: 'tb-emblem-dark' }));
+
+// success stories: each card shows a drawing or model from the matching discipline
+const STORY_IMAGE: Record<string, string> = {
+  '/success': 'p1.jpg',
+  '/success/modularskid': 'p26.jpg',
+  '/success/engineeringfirm': 'p29.jpg',
+  '/success/manufacturingplant': 'tt-de-04.png',
+  '/success/scrubbingsystem': 'tt-scrubber-3d.png',
+};
+const stories = await Promise.all(site.homeSidebar.links.map(async (l) => ({
+  ...l,
+  img: STORY_IMAGE[l.href] ? await imgHtml(idByFile(STORY_IMAGE[l.href]), { sizes: '(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 92vw', alt: '' }) : null,
+})));
+
+// showcase strip: the first image of each showcase category
+const showcase = site.sections.showcase;
+const film = await Promise.all(showcase.links.map(async (l) => {
+  const g = pageByRoute.get(l.href)!.gallery[0];
+  return { ...l, img: await imgHtml(g.id, { sizes: '22rem', alt: '' }) };
+}));
+
+const quotes = testimonials(pageByRoute.get('/testimonial')!.html).slice(0, 3);
+const testimonialsLink = site.homeSidebar.links.find((l) => l.href === '/testimonial')!;
+const quotesHeading = pageByRoute.get('/testimonial')!.heading!;
+---
+<section class="hero grid-paper">
+  <div class="wrap">
+    <div class="sheet">
+      <div class="sheet-frame" aria-hidden="true"></div>
+      <div class="zones zones--top" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map((n) => <span data-z={n} />)}</div>
+      <div class="zones zones--bottom" aria-hidden="true">{[1, 2, 3, 4, 5, 6].map((n) => <span data-z={n} />)}</div>
+      <div class="zones zones--left" aria-hidden="true">{['A', 'B', 'C', 'D'].map((n) => <span data-z={n} />)}</div>
+      <div class="zones zones--right" aria-hidden="true">{['A', 'B', 'C', 'D'].map((n) => <span data-z={n} />)}</div>
+      <div class="sheet-inner">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title"><span>{site.strings.tagline[0]}</span> <span>{site.strings.tagline[1]}</span> <span>{site.strings.tagline[2]}</span></h1>
+            <ul class="hero-services">
+              {services.map((s) => (
+                <li><a href={url(s.href)}><Fragment set:html={s.icons} /><span>{s.label}</span></a></li>
+              ))}
+            </ul>
+          </div>
+          <figure class="hero-view">
+            <Fragment set:html={heroUnder} />
+            <Fragment set:html={heroMain} />
+          </figure>
+          <div class="title-block">
+            <div class="tb-logo"><Fragment set:html={tbLogo} /></div>
+            <div class="tb-badge"><Fragment set:html={tbEmblem} /></div>
+            <div class="tb-badge"><Fragment set:html={tbIgnition} /></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="welcome">
+  <div class="wrap welcome">
+    <div>
+      <h2 id="welcome">{page.heading}</h2>
+      <p class="lead">{home.paragraphs[0]}</p>
+      {home.paragraphs.slice(1).map((p) => <p>{p}</p>)}
+      {page.showcase && <p class="btn-row"><a class="btn btn--primary" href={url(page.showcase.href)}><span class="case-sentence">{page.showcase.label}</span><Icon name="arrow" /></a></p>}
+    </div>
+    <div class="welcome-side">
+      <figure class="fig"><Fragment set:html={office} /></figure>
+      <div class="celebrate">
+        <Fragment set:html={celebrateEmblem} />
+        <p set:html={home.celebrate} />
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="stories">
+  <div class="wrap">
+    <div class="band-head"><h2 class="band-title" id="stories">{site.homeSidebar.heading}</h2></div>
+    <ul class="story-grid">
+      {stories.map((s) => (
+        <li>
+          <a class="story" href={url(s.href)}>
+            {s.img ? <span class="story-media"><Fragment set:html={s.img} /></span> : <span class="story-media story-quote"><Icon name="quote" /></span>}
+            <span class="story-label">{s.label}<Icon name="arrow" /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="band grid-paper" aria-labelledby="showcase">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="band-title" id="showcase"><span class="case-sentence">{showcase.heading}</span></h2>
+      <a class="btn btn--ghost" href={url('/showcase')}><span class="case-sentence">{site.strings.showcase}</span><Icon name="arrow" /></a>
+    </div>
+    <ul class="film">
+      {film.map((f) => (
+        <li><a href={url(f.href)}><span class="frame"><Fragment set:html={f.img} /></span><span>{f.label}</span></a></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="quotes">
+  <div class="wrap">
+    <div class="band-head">
+      <h2 class="band-title" id="quotes">{quotesHeading}</h2>
+      <a class="btn btn--ghost" href={url(testimonialsLink.href)}>{testimonialsLink.label}<Icon name="arrow" /></a>
+    </div>
+    <div class="quotes">
+      {quotes.map((q) => (
+        <figure class="quote-card">
+          <blockquote><p set:html={q.quote} /></blockquote>
+          <figcaption set:html={q.cite} />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

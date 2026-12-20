@@ -1,0 +1,47 @@
+{
+ "route": "/customers/consultingcompanies",
+ "slug": "customers--consultingcompanies",
+ "section": "customers",
+ "bannerLines": [
+  "ENGINEERING &",
+  "CONSULTING"
+ ],
+ "banner": "ENGINEERING & CONSULTING",
+ "originalPageClass": "Customers",
+ "sidebar": {
+  "heading": "CUSTOMERS",
+  "links": [
+   {
+    "label": "Equipment & Systems Manufacturers",
+    "href": "/customers"
+   },
+   {
+    "label": "System Integrators",
+    "href": "/customers/systemintegrators"
+   },
+   {
+    "label": "Engineering & Consulting Companies",
+    "href": "/customers/consultingcompanies"
+   },
+   {
+    "label": "IT Firms",
+    "href": "/customers/itfirms"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "Engineering & Consulting Companies",
+ "html": "<p>Engineering &amp; consulting companies can avail our support as extended team of their in-house team. This helps to have flexibility in terms of resources with cost effectiveness. This provides great benefit to in—house team to taper off their peak loads by using our services for some of their non-core activities.</p><h2>How can we help?</h2><ul><li>Assistance on P&amp;IDs – Cadworx, Autocad</li><li>3D Modeling of plant sections</li><li>Piping Isometric Drawings from 3D Model</li><li>2D Layout Drawings from 3D Models</li><li>Assistance in project documentation</li><li>As-build Drawings</li></ul>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

@@ -1,0 +1,93 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import SectionIndex from '../components/SectionIndex.astro';
+import Icon from '../components/Icon.astro';
+import ContactForm from '../components/ContactForm.astro';
+import Home from '../components/Home.astro';
+import { pages, url, imgHtml, largeUrl, renderBody, groupBlocks, testimonials, altFor, type Page } from '../lib/content';
+import { pageTitle, crumbsFor, description, documentTitle, timeline, tables } from '../lib/page';
+import { PROFILE_PARENT } from '../lib/nav';
+
+export function getStaticPaths() {
+  return pages.map((page) => ({ params: { route: page.route === '/' ? undefined : page.route.slice(1) }, props: { page } }));
+}
+const { page } = Astro.props as { page: Page };
+const isHome = page.route === '/';
+const isContact = page.route === '/contact';
+const isTestimonial = page.route === '/testimonial';
+const isShowcase = page.gallery.length > 0;
+const isProfile = page.route in PROFILE_PARENT;
+const { title, sub } = pageTitle(page);
+const crumbs = crumbsFor(page);
+
+let body = '';
+if (!isHome && !isContact && !isTestimonial && !isShowcase) {
+  let html = await renderBody(page.html);
+  html = tables(html);
+  if (page.route === '/about') html = timeline(html);
+  if (isProfile || page.route === '/success/engineeringfirm') html = groupBlocks(html);
+  body = html;
+}
+
+const figures = await Promise.all(page.aside.map(async ({ id }) => ({
+  id, html: await imgHtml(id, { sizes: '(min-width: 64rem) 20rem, (min-width: 40rem) 45vw, 92vw' }), large: await largeUrl(id), caption: altFor(id),
+})));
+const gallery = await Promise.all(page.gallery.map(async (g) => ({
+  ...g, html: await imgHtml(g.id, { sizes: '(min-width: 64rem) 16rem, (min-width: 40rem) 30vw, 92vw', alt: '' }), large: await largeUrl(g.id),
+})));
+const quotes = isTestimonial ? testimonials(page.html) : [];
+const ogImage = page.aside[0]?.id ?? page.gallery[0]?.id ?? page.inlineImages[0];
+---
+<Base title={documentTitle(page)} description={description(page)} route={page.route} sheetTitle={isHome ? undefined : sub ? `${title} – ${sub}` : title} ogImage={ogImage}>
+  {isHome ? (
+    <Home page={page} />
+  ) : (
+    <>
+      <PageHead crumbs={crumbs} title={title} sub={sub} showcase={page.showcase} />
+      {isContact && <ContactForm page={page} />}
+      {isTestimonial && (
+        <div class="wrap section-layout no-index">
+          <div class="quote-list">
+            {quotes.map((q) => (
+              <figure class="quote-card">
+                <blockquote><p set:html={q.quote} /></blockquote>
+                <figcaption set:html={q.cite} />
+              </figure>
+            ))}
+          </div>
+        </div>
+      )}
+      {isShowcase && (
+        <div class="wrap section-layout">
+          {page.sidebar?.links.length ? <SectionIndex heading={page.sidebar.heading} links={page.sidebar.links} route={page.route} /> : null}
+          <ul class="gallery">
+            {gallery.map((g) => (
+              <li>
+                <a href={g.large} data-lightbox="gallery" data-caption={g.caption}>
+                  <span class="frame"><Fragment set:html={g.html} /></span>
+                  <span class="cap">{g.caption}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+      {body && (
+        <div class:list={['wrap section-layout', { 'no-index': !page.sidebar?.links.length, 'has-figures': figures.length > 0 }]}>
+          {page.sidebar?.links.length ? <SectionIndex heading={page.sidebar.heading} links={page.sidebar.links} route={page.route} profile={page.sidebar.profile} /> : null}
+          <article class:list={['prose', { grouped: isProfile || page.route === '/success/engineeringfirm', cols: isProfile }]} set:html={body} />
+          {figures.length > 0 && (
+            <aside class="figures" aria-label="Images">
+              {figures.map((f) => (
+                <figure class="fig">
+                  <a href={f.large} data-lightbox="figures" data-caption={f.caption}><Fragment set:html={f.html} /></a>
+                </figure>
+              ))}
+            </aside>
+          )}
+        </div>
+      )}
+    </>
+  )}
+</Base>

@@ -1,0 +1,32 @@
+{
+ "route": "/offshore",
+ "slug": "offshore",
+ "section": "offshore",
+ "bannerLines": [
+  "OFFSHORE",
+  "MODEL"
+ ],
+ "banner": "OFFSHORE MODEL",
+ "originalPageClass": "offshore",
+ "sidebar": {
+  "heading": "",
+  "links": [],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "Offshore Model",
+ "html": "<p>We deliver Automation, Engineering &amp; IT solutions to our clients around the world following the successful offshore model.</p><ttpl-media id=\"1ca446025e16\"></ttpl-media><h2>The advantages of partnering with Trans Tech are</h2><ul><li><strong>Communication :</strong> Both the promoters have been educated &amp; lived in USA &amp; aware about the western business culture. Most of the staff is educated in English medium &amp; has excellent written as well as spoken English skills. We have a devised a specific way to manage the project in a day to day interaction using email / FTP.</li><li><strong>Quality &amp; Delivery :</strong> The management &amp; staff has expertise in necessary domain &amp; committed for quality &amp; delivery to meet project deadlines. For US based clients, we use the time difference advantage as we are ahead of them by about 11 hours. So we work while they sleep. Client can offload the work before leaving for the day &amp; get the ready job on next day morning!</li><li><strong>Training :</strong> The staff is always trained to keep update about the latest changes in various domains.</li><li><strong>Confidentiality :</strong> We sign a Non Disclosure Agreement &amp; assure complete confidentiality with respect to all transactions.</li><li><strong>Flexibility :</strong> During peak load &amp; non availability of the expertise in various domains, outsourcing is the best option.</li><li><strong>Focus on Core Areas </strong> Client can focus on core competencies while outsourcing the non core activities like drafting, documentation.</li><li><strong>Cost Benefits :</strong> Last but not the least, we offer these services to at most competitive rates, as compared to prevailing rates in North America &amp; Europe. We charge based on man hour or lumpsum based on mutual agreement. Payment can be done by monthly or based on milestone by wire transfer or check.</li><li><strong>Long Term Relationship :</strong> As we go along with the project, both organizations gets familiar with each other's style from all aspects. As we develop the relationship, this helps in reducing implementation time &amp; hence the costs.</li></ul>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": [
+  "1ca446025e16"
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "route": "/customers",
+ "slug": "customers",
+ "section": "customers",
+ "bannerLines": [
+  "AUTOMATION",
+  "ENGINEERING",
+  "DRAFTING"
+ ],
+ "banner": "AUTOMATION ENGINEERING DRAFTING",
+ "originalPageClass": "Customers",
+ "sidebar": {
+  "heading": "CUSTOMERS",
+  "links": [
+   {
+    "label": "Equipment & Systems Manufacturers",
+    "href": "/customers"
+   },
+   {
+    "label": "System Integrators",
+    "href": "/customers/systemintegrators"
+   },
+   {
+    "label": "Engineering & Consulting Companies",
+    "href": "/customers/consultingcompanies"
+   },
+   {
+    "label": "IT Firms",
+    "href": "/customers/itfirms"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "Equipment & System Manufacturers",
+ "html": "<p>Equipment &amp; Package Unit manufacturers who are manufacturing Solvent Recovery (Distillation &amp; Evaporation) Systems, Scrubbing Systems, Adsorption Systems, Thermic Fluid Heaters, Thermal Oxidizers, Boilers, Material Handling Systems, Packaging Machine Suppliers can avail help from us to have better control on manpower costs &amp; quick turnaround.</p><h2>How can we help?</h2><ul><li>Preparation of Drawings such as P &amp; IDs, Equipment Fabrication Drawings, Skid Layouts Isometric Drawings in 2D &amp; 3D</li><li>Preparation of Panel Layouts, Wiring Drawings, Cable Schedule</li><li>PLC / HMI / SCADA programming &amp; associated documentation</li><li>Preparation of Training Manual, Operation &amp; Maintenance Manual</li><li>Assistance in Proposal Making</li></ul>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

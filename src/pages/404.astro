@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { url, site } from '../lib/content';
+---
+<Base title="Page not found | Trans Tech Projects Pvt. Ltd." description="The page you were looking for could not be found." route="/404">
+  <section class="page-head grid-paper">
+    <div class="wrap notfound">
+      <h1 class="page-title">Page not found</h1>
+      <p>This address does not match a page on the site. Try one of these instead.</p>
+      <p class="btn-row">
+        <a class="btn btn--primary" href={url('/')}><span class="case-sentence">{site.nav[0].label}</span><Icon name="arrow" /></a>
+        <a class="btn btn--ghost" href={url('/contact')}><span class="case-sentence">{site.nav[7].label}</span></a>
+      </p>
+    </div>
+  </section>
+</Base>

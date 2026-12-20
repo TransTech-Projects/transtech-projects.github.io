@@ -1,0 +1,25 @@
+{
+ "route": "/careers",
+ "slug": "careers",
+ "section": "careers",
+ "bannerLines": [
+  "CAREERS"
+ ],
+ "banner": "CAREERS",
+ "originalPageClass": "Careers",
+ "sidebar": {
+  "heading": "",
+  "links": [],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "heading": "Careers",
+ "html": "<p>Trans Tech Projects is always looking for Managers, Engineers, Designers for various disciplines as below:</p><table><thead><tr><th scope=\"col\">Automation</th><th scope=\"col\">Engineering</th></tr></thead><tbody><tr><td><strong>Project Manager:</strong>10+ years experience in PLC / SCADA Project execution, client co-ordination. Good Communication Skills.</td><td><strong>Project Manager:</strong>10+ years experience in Detail Engineering of Chemical Plants, Skids, Utilities. Should be proficient in Autocad and 3D modeling software packages.</td></tr><tr><td><strong>PLC / SCADA Programmer:</strong>3+ Years experience in PLC / SCADA programming on leading platforms, Panel Design, Commissioning. Should be able to co-ordinate with clients. Should posses passport and ready to travel abroad.</td><td><strong>Project Engineer (Chem / Mech):</strong>5+ years experience in Detail Engineering of Chemical Plants, Skids, Utilities. Should be proficient in Autocad and 3D modeling software packages. Should posses passport and ready to travel abroad.</td></tr><tr><td><strong>Project Engineer (Instru / Elec) :</strong>7+ years experience in PLC Panel Design, Electrical Load Calculations, instrument selection, drawings checking, testing and commissioning. Should be proficient in Autocad. Should posses passport and ready to travel abroad.</td><td><strong>Lead Designer:</strong>7+ years experience in 3D Modeling of Piping related projects using Autocad / Cadworx / Inventor / Solidworks / SP3D. Should posses passport and ready to travel abroad.</td></tr><tr><td><strong>Designer :</strong>3+ years experience in Autocad / Autocad Electrical for PLC Panel Design. Testing experience will be an added advantage. Should posses passport and ready to travel abroad.</td><td><strong>Designer :</strong>3+ years experience in 3D Modeling of Piping related projects using Autocad / Cadworx / Inventor / Solidworks / SP3D. Should posses passport and ready to travel abroad.</td></tr></tbody></table><p>Wish to join TransTech Projects?</p><p>Email your CV to <a href=\"/careers\">hr@transtechprojects.com</a></p>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

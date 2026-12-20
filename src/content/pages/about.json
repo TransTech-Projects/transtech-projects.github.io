@@ -1,0 +1,55 @@
+{
+ "route": "/about",
+ "slug": "about",
+ "section": "about",
+ "bannerLines": [
+  "ABOUT US"
+ ],
+ "banner": "ABOUT US",
+ "originalPageClass": "About",
+ "sidebar": {
+  "heading": "ABOUT US",
+  "links": [
+   {
+    "label": "About Company History",
+    "href": "/about"
+   },
+   {
+    "label": "Software Tools",
+    "href": "/about/softwaretools"
+   },
+   {
+    "label": "Quality",
+    "href": "/about/quality"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "About Company History",
+ "html": "<ul><li>1996 - Aniruddha &amp; Vivek started business activities. Both worked with Tata Honeywell Ltd. (now, Honeywell Automation India Ltd.)</li><li>1999 - Trans Tech Projects Pvt. Ltd. is registered with aim of providing Automation &amp; Engineering Services globally.</li><li>2000 - Started relationship with 1st US based client and still working for the same client on various projects.</li><li>2001 / 2006 / 2010 - Received ISO 9001:2008 certification &amp; re-certification.</li><li>2017 - Received ISO 9001:2015 certification.</li><li>Gradual growth over 100 resources in past 16 years.</li><li>Served more than 100 clients in USA, Canada and all over the world with repeat clientele.</li></ul>",
+ "gallery": [],
+ "aside": [
+  {
+   "id": "e5ca342a6b07"
+  },
+  {
+   "id": "16555b971557"
+  },
+  {
+   "id": "15ca095260a6"
+  },
+  {
+   "id": "cc3d0cf1016f"
+  }
+ ],
+ "inlineImages": []
+}

@@ -1,0 +1,42 @@
+{
+ "route": "/about/softwaretools",
+ "slug": "about--softwaretools",
+ "section": "about",
+ "bannerLines": [
+  "ABOUT US"
+ ],
+ "banner": "ABOUT US",
+ "originalPageClass": "About",
+ "sidebar": {
+  "heading": "ABOUT US",
+  "links": [
+   {
+    "label": "About Company History",
+    "href": "/about"
+   },
+   {
+    "label": "Software Tools",
+    "href": "/about/softwaretools"
+   },
+   {
+    "label": "Quality",
+    "href": "/about/quality"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "Software Tools",
+ "html": "<table><thead><tr><th scope=\"col\">Discipline</th><th scope=\"col\">Activity</th><th scope=\"col\">Software</th></tr></thead><tbody><tr><td>Process</td><td>P&amp;ID</td><td>AutoCAD, Cadworx P&amp;ID</td></tr><tr><td rowspan=\"2\">Mechanical equipment</td><td>3D design</td><td>Cadworx, Inventor, Solidworks</td></tr><tr><td>2D design</td><td>AutoCAD</td></tr><tr><td rowspan=\"2\">Piping</td><td>3D design</td><td>Cadworx, Inventor, Solidworks</td></tr><tr><td>2D design</td><td>AutoCAD</td></tr><tr><td rowspan=\"3\">Structural</td><td>Design &amp; Analysis</td><td>StaadPro*</td></tr><tr><td>2D design</td><td>AutoCAD, Cadworx P&amp;ID</td></tr><tr><td>2D design</td><td>AutoCAD</td></tr><tr><td rowspan=\"3\">Instrumentation &amp; Electrical</td><td>Databases and schematics</td><td>AutoCad Electrical</td></tr><tr><td>Cable routes</td><td>AutoCAD</td></tr><tr><td>Layouts</td><td>AutoCAD</td></tr></tbody></table>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

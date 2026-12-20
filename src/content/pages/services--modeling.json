@@ -1,0 +1,58 @@
+{
+ "route": "/services/modeling",
+ "slug": "services--modeling",
+ "section": "services",
+ "bannerLines": [
+  "3D MODELING",
+  "& DRAFTING"
+ ],
+ "banner": "3D MODELING & DRAFTING",
+ "originalPageClass": "Services",
+ "sidebar": {
+  "heading": "SERVICES",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/services"
+   },
+   {
+    "label": "MES & Software",
+    "href": "/services/software"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/services/detailengineering"
+   },
+   {
+    "label": "Modular Skids Design",
+    "href": "/services/modular"
+   },
+   {
+    "label": "3D Modeling & Drafting",
+    "href": "/services/modeling"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase/showmodeling"
+ },
+ "heading": "3D Modeling & Drafting",
+ "html": "<p>We have experience custom design &amp; reverse-engineering products for different industries and applications. Whether your goal is to develop a cost-saving alternative or equivalent product or to improve efficiency, we demonstrate all of the attributes you need in a source for engineering and design support.</p><h2>Product Development</h2><ul><li>Design concepts based on customer specifications</li><li>Evaluate concepts for assembly &amp; manufacturing (component cost, count, ease of manufacturing, ease of assembly)</li><li>System Level Design</li><li>Evaluate concepts from System Level Design Constraints</li></ul><h2>Detail Design</h2><ul><li>3D Modeling: parts &amp; assembly</li><li>Detail drawings for manufacturing</li><li>Rendering for presentations, catalogues</li></ul><h2>Industry Domains</h2><ul><li>Industrial Automation</li><li>Water Treatment</li><li>Oil &amp; Gas</li><li>Engineering and Construction</li><li>Packaging</li></ul><h2>Computer Aided Design</h2><ul><li>SolidWorks</li><li>Inventor</li><li>AutoCAD</li><li>Cadworx</li><li>Autoplant</li></ul>",
+ "gallery": [],
+ "aside": [
+  {
+   "id": "d9bd32511bdf"
+  },
+  {
+   "id": "4fe5531ca0b7"
+  }
+ ],
+ "inlineImages": []
+}

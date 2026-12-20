@@ -1,0 +1,61 @@
+---
+import Icon from './Icon.astro';
+---
+<dialog class="lightbox" aria-label="Image viewer" data-lightbox-dialog>
+  <div class="lb-top">
+    <span class="lb-count" data-lb-count></span>
+    <button class="lb-btn" type="button" data-lb-close><span class="visually-hidden">Close</span><Icon name="close" /></button>
+  </div>
+  <div class="lb-stage" data-lb-stage>
+    <button class="lb-btn lb-prev" type="button" data-lb-prev><span class="visually-hidden">Previous image</span><Icon name="prev" /></button>
+    <img data-lb-img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1" height="1" />
+    <button class="lb-btn lb-next" type="button" data-lb-next><span class="visually-hidden">Next image</span><Icon name="next" /></button>
+  </div>
+  <p class="lb-cap" data-lb-cap aria-live="polite"></p>
+</dialog>
+<script>
+  const dlg = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]')!;
+  const img = dlg.querySelector<HTMLImageElement>('[data-lb-img]')!;
+  const cap = dlg.querySelector<HTMLElement>('[data-lb-cap]')!;
+  const count = dlg.querySelector<HTMLElement>('[data-lb-count]')!;
+  let group: HTMLAnchorElement[] = [];
+  let idx = 0;
+  let opener: HTMLElement | null = null;
+
+  function show(i: number) {
+    idx = (i + group.length) % group.length;
+    const a = group[idx];
+    img.src = a.href;
+    img.alt = a.dataset.caption || '';
+    cap.textContent = a.dataset.caption || '';
+    count.textContent = `${idx + 1} / ${group.length}`;
+    for (const j of [idx - 1, idx + 1]) { const n = group[(j + group.length) % group.length]; if (n) new Image().src = n.href; }
+  }
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-lightbox]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    opener = a;
+    group = [...document.querySelectorAll<HTMLAnchorElement>(`a[data-lightbox="${a.dataset.lightbox}"]`)];
+    dlg.toggleAttribute('data-single', group.length < 2);
+    show(group.indexOf(a));
+    dlg.showModal();
+  });
+  dlg.querySelector('[data-lb-close]')!.addEventListener('click', () => dlg.close());
+  dlg.querySelector('[data-lb-prev]')!.addEventListener('click', () => show(idx - 1));
+  dlg.querySelector('[data-lb-next]')!.addEventListener('click', () => show(idx + 1));
+  dlg.addEventListener('click', (e) => { if (e.target === dlg || e.target === dlg.querySelector('[data-lb-stage]')) dlg.close(); });
+  dlg.addEventListener('keydown', (e) => {
+    if (group.length < 2) return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(idx - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); show(idx + 1); }
+  });
+  let startX = 0;
+  dlg.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+  dlg.addEventListener('pointerup', (e) => {
+    const dx = e.clientX - startX;
+    if (group.length > 1 && Math.abs(dx) > 50 && e.pointerType !== 'mouse') show(idx + (dx < 0 ? 1 : -1));
+  });
+  const blank = img.src;
+  dlg.addEventListener('close', () => { img.src = blank; opener?.focus(); });
+</script>

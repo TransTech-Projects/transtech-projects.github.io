@@ -1,0 +1,53 @@
+{
+ "route": "/products/controlpanels",
+ "slug": "products--controlpanels",
+ "section": "products",
+ "bannerLines": [
+  "CONTROL",
+  "PANELS"
+ ],
+ "banner": "CONTROL PANELS",
+ "originalPageClass": "Products",
+ "sidebar": {
+  "heading": "PRODUCTS",
+  "links": [
+   {
+    "label": "Scrubbing System",
+    "href": "/products"
+   },
+   {
+    "label": "Column Internals",
+    "href": "/products/columninternals"
+   },
+   {
+    "label": "Control Panels",
+    "href": "/products/controlpanels"
+   }
+  ],
+  "profile": {
+   "label": "View Experience Profile",
+   "href": "/products/controlpanelprofile"
+  },
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "Control Panels",
+ "html": "<p>Trans Tech has qualified electrical and control engineers having several years of experience in the design and development of electrical control panels.</p><h2>A typical project design would involve the development of</h2><ul><li>Fully Detailed Panel Layouts &amp; general assembly</li><li>Wiring Schematics</li><li>Bill of Materials</li><li>Full Safety Schematics</li><li>PLC I/O Schematics</li><li>Termination &amp; I/O Schedules</li></ul><h2>Motor Control Center</h2><p>Trans Tech offers design and development of Motor Control Centers in integration with Control Automation System. The electrical design are based on Fully Type Tested Assemblies upto Form IV Type 7. Going one step ahead the intelligent / SMART function allow Single plant control &amp; data gathering at the plant central system.</p><p>The switch gear products / components used are high quality multi-vendor products. The MCC is pre tested and pre configured at the factory as per relevant international standards</p>",
+ "gallery": [],
+ "aside": [
+  {
+   "id": "66c148431194"
+  },
+  {
+   "id": "c3e19fe4fb11"
+  }
+ ],
+ "inlineImages": []
+}

@@ -1,0 +1,47 @@
+{
+ "route": "/services/profile3d",
+ "slug": "services--profile3d",
+ "section": "services",
+ "bannerLines": [
+  "3D MODELING",
+  "& DRAFTING"
+ ],
+ "banner": "3D MODELING & DRAFTING",
+ "originalPageClass": "Services",
+ "sidebar": {
+  "heading": "SERVICES",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/services"
+   },
+   {
+    "label": "MES & Software",
+    "href": "/services/software"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/services/detailengineering"
+   },
+   {
+    "label": "Modular Skids Design",
+    "href": "/services/modular"
+   },
+   {
+    "label": "3D Modeling & Drafting",
+    "href": "/services/modeling"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "heading": "Experience Profile",
+ "html": "<ul><li>The Page is Under Construction.</li></ul>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

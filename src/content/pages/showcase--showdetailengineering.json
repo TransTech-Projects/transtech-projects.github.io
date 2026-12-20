@@ -1,0 +1,101 @@
+{
+ "route": "/showcase/showdetailengineering",
+ "slug": "showcase--showdetailengineering",
+ "section": "showcase",
+ "bannerLines": [
+  "AUTOMATION",
+  "ENGINEERING",
+  "DRAFTING"
+ ],
+ "banner": "AUTOMATION ENGINEERING DRAFTING",
+ "originalPageClass": "Showcase",
+ "sidebar": {
+  "heading": "SHOWCASE",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/showcase"
+   },
+   {
+    "label": "3D Modeling & Piping",
+    "href": "/showcase/showmodeling"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/showcase/showdetailengineering"
+   },
+   {
+    "label": "Custom Design",
+    "href": "/showcase/showcoustomdesign"
+   },
+   {
+    "label": "Scrubbing System",
+    "href": "/showcase/showscrubbingsystem"
+   },
+   {
+    "label": "Column Internals",
+    "href": "/showcase/showcolumninternals"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "heading": "Detail Engineering",
+ "html": "",
+ "gallery": [
+  {
+   "id": "a5aa5b2444b7",
+   "caption": "Process Plant"
+  },
+  {
+   "id": "291554aa2f17",
+   "caption": "Utility Piping"
+  },
+  {
+   "id": "84c0cd906213",
+   "caption": "Desalination Plant"
+  },
+  {
+   "id": "ee2ae7d6159e",
+   "caption": "Piping Rack & Structure"
+  },
+  {
+   "id": "1a367eb92872",
+   "caption": "Pipe Supports"
+  },
+  {
+   "id": "9e4d5bc188a9",
+   "caption": "Piping arrangement"
+  },
+  {
+   "id": "17c6a522f401",
+   "caption": "Piping Isometrics"
+  },
+  {
+   "id": "ebd37b1c50f8",
+   "caption": "Piping Spool Drawings"
+  },
+  {
+   "id": "f8359a5b1c8c",
+   "caption": "Piping Stress Analysis"
+  },
+  {
+   "id": "45431236ec5c",
+   "caption": "Process Skid"
+  },
+  {
+   "id": "418aa0aa4fe3",
+   "caption": "Oil & Gas Metering Skid"
+  },
+  {
+   "id": "beb590716555",
+   "caption": "Dry Gas Seal Skid"
+  }
+ ],
+ "aside": [],
+ "inlineImages": []
+}

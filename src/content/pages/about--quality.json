@@ -1,0 +1,49 @@
+{
+ "route": "/about/quality",
+ "slug": "about--quality",
+ "section": "about",
+ "bannerLines": [
+  "ABOUT US"
+ ],
+ "banner": "ABOUT US",
+ "originalPageClass": "About",
+ "sidebar": {
+  "heading": "ABOUT US",
+  "links": [
+   {
+    "label": "About Company History",
+    "href": "/about"
+   },
+   {
+    "label": "Software Tools",
+    "href": "/about/softwaretools"
+   },
+   {
+    "label": "Quality",
+    "href": "/about/quality"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "Quality",
+ "html": "<p>Trans Tech Projects is committed to a Quality Management System to provide cost-effective, timely and customer focused solutions.</p><p>We practice open &amp; participative work environment for continual improvement in quality of our processes, products, services &amp; quality management systems to achieve customer satisfaction.</p><p>Our Quality Management System is certified as per ISO 9001 : 2015.</p><ttpl-media id=\"16d2229f1cbc\"></ttpl-media><a href=\"/TTPLISOCERTUPTO17-JUL-2020.pdf\" target=\"_blank\" rel=\"noopener noreferrer\"><ttpl-media id=\"8f03e4aa72cc\"></ttpl-media></a>",
+ "gallery": [],
+ "aside": [
+  {
+   "id": "a0a5cdb8eb8c"
+  }
+ ],
+ "inlineImages": [
+  "16d2229f1cbc",
+  "8f03e4aa72cc"
+ ]
+}

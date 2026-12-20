@@ -1,0 +1,190 @@
+---
+import Icon from './Icon.astro';
+import { site, url, imgHtml, nav } from '../lib/content';
+import { MENUS, navOwner } from '../lib/nav';
+
+const { route } = Astro.props as { route: string };
+const owner = navOwner(route);
+const b = site.brand;
+const logoLight = await imgHtml(b.logoLight, { sizes: '9rem', trim: true, priority: true, cls: 'logo logo--light', alt: 'Trans Tech Projects Pvt. Ltd., an ISO 9001:2015 company' });
+const logoDark = await imgHtml(b.logoBanner, { sizes: '9rem', trim: true, cls: 'logo logo--dark', alt: 'Trans Tech Projects Pvt. Ltd., an ISO 9001:2015 company' });
+const sun = await imgHtml(b.sun, { sizes: '1.25rem', alt: '', loading: 'eager' });
+const menuLight = await imgHtml(b.menu, { sizes: '1.2rem', alt: '', cls: 'menu-light', loading: 'eager' });
+const menuDark = await imgHtml(b.menuDark, { sizes: '1.2rem', alt: '', cls: 'menu-dark' });
+
+const icons: Record<string, { light: string; dark: string }> = {};
+for (const s of site.shortcuts) {
+  icons[s.href] = {
+    light: await imgHtml(s.icon, { sizes: '2rem', alt: '', cls: 'ico ico-light' }),
+    dark: await imgHtml(s.iconDark, { sizes: '2rem', alt: '', cls: 'ico ico-dark' }),
+  };
+}
+const key = (href: string) => href.replace(/\//g, '') || 'home';
+const cur = (href: string) => (href === route ? { 'aria-current': 'page' } : {});
+---
+<header class="site-header" data-header>
+  <div class="wrap hdr">
+    <a class="brand" href={url('/')} aria-label="Trans Tech Projects Pvt. Ltd., home page">
+      <Fragment set:html={logoLight} /><Fragment set:html={logoDark} />
+    </a>
+    <nav class="primary" aria-label="Main">
+      <ul class="nav-list">
+        {nav.map((item) => {
+          const menu = MENUS[item.href];
+          const isCurrent = item.href === route ? 'page' : owner === item.href ? 'true' : undefined;
+          return (
+            <li class="nav-item" data-menu={menu ? key(item.href) : undefined}>
+              <a class="nav-link" href={url(item.href)} aria-current={isCurrent}><span class="case-sentence">{item.label}</span></a>
+              {menu && (
+                <>
+                  <button class="menu-toggle" type="button" aria-expanded="false" aria-controls={`mega-${key(item.href)}`}>
+                    <span class="visually-hidden">{item.label} pages</span>
+                    <Icon name="chevron" />
+                  </button>
+                  <div class="mega" id={`mega-${key(item.href)}`} style={`--cols:${menu.length}`} hidden>
+                    {menu.map((col) => (
+                      <div class="mega-col">
+                        <h2>{col.heading}</h2>
+                        <ul>
+                          {col.links.map((l) => (
+                            <li>
+                              <a href={url(l.href)} {...cur(l.href)}>
+                                {icons[l.href] && (col.links.some((x) => 'icon' in x && x.icon)) && <Fragment set:html={icons[l.href].light + icons[l.href].dark} />}
+                                <span>{l.label}</span>
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+    <div class="hdr-actions">
+      <a class="btn btn--ghost showcase-link" href={url('/showcase')} {...cur('/showcase')}><span class="case-sentence">{site.strings.showcase}</span></a>
+      <button class="icon-btn theme-toggle" type="button" aria-pressed="false" data-theme-toggle>
+        <span class="visually-hidden">Dark mode</span>
+        <Fragment set:html={sun} />
+      </button>
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="mobile-nav" data-menu-btn>
+        <span class="visually-hidden">Menu</span>
+        <Fragment set:html={menuLight + menuDark} />
+      </button>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobile-nav" hidden>
+    <ul>
+      {nav.map((item) => {
+        const menu = MENUS[item.href];
+        const isCurrent = item.href === route ? 'page' : owner === item.href ? 'true' : undefined;
+        return (
+          <li>
+            <div class="m-row">
+              <a href={url(item.href)} aria-current={isCurrent}><span class="case-sentence">{item.label}</span></a>
+              {menu && (
+                <button type="button" aria-expanded={owner === item.href ? 'true' : 'false'} aria-controls={`m-${key(item.href)}`}>
+                  <span class="visually-hidden">{item.label} pages</span>
+                  <Icon name="chevron" />
+                </button>
+              )}
+            </div>
+            {menu && (
+              <div class="m-sub" id={`m-${key(item.href)}`} hidden={owner !== item.href}>
+                {menu.map((col) => (
+                  <div>
+                    <h2>{col.heading}</h2>
+                    <ul>{col.links.map((l) => <li><a href={url(l.href)} {...cur(l.href)}>{l.label}</a></li>)}</ul>
+                  </div>
+                ))}
+              </div>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+    <div class="m-actions"><a class="btn btn--primary" href={url('/showcase')}><span class="case-sentence">{site.strings.showcase}</span></a></div>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('[data-header]')!;
+  const items = [...header.querySelectorAll<HTMLElement>('.nav-item[data-menu]')];
+  const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let closeTimer: number | undefined;
+
+  function setOpen(item: HTMLElement, open: boolean) {
+    const btn = item.querySelector<HTMLButtonElement>('.menu-toggle')!;
+    const panel = item.querySelector<HTMLElement>('.mega')!;
+    btn.setAttribute('aria-expanded', String(open));
+    panel.hidden = !open;
+  }
+  function closeAll(except?: HTMLElement) {
+    items.forEach((i) => i !== except && setOpen(i, false));
+  }
+  for (const item of items) {
+    const btn = item.querySelector<HTMLButtonElement>('.menu-toggle')!;
+    btn.addEventListener('click', () => {
+      const open = btn.getAttribute('aria-expanded') !== 'true';
+      closeAll(item);
+      setOpen(item, open);
+    });
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType !== 'mouse' || !finePointer.matches) return;
+      window.clearTimeout(closeTimer);
+      closeAll(item);
+      setOpen(item, true);
+    });
+    item.addEventListener('pointerleave', (e) => {
+      if (e.pointerType !== 'mouse') return;
+      closeTimer = window.setTimeout(() => setOpen(item, false), 180);
+    });
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget as Node | null)) setOpen(item, false);
+    });
+  }
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = items.find((i) => i.querySelector('.menu-toggle')?.getAttribute('aria-expanded') === 'true');
+    if (open) { setOpen(open, false); open.querySelector<HTMLButtonElement>('.menu-toggle')!.focus(); }
+    if (!mobile.hidden) { toggleMobile(false); menuBtn.focus(); }
+  });
+  document.addEventListener('click', (e) => {
+    if (!(e.target as Element).closest('.nav-item')) closeAll();
+  });
+
+  // mobile navigation
+  const menuBtn = header.querySelector<HTMLButtonElement>('[data-menu-btn]')!;
+  const mobile = header.querySelector<HTMLElement>('#mobile-nav')!;
+  function toggleMobile(open: boolean) {
+    mobile.hidden = !open;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('nav-open', open);
+  }
+  menuBtn.addEventListener('click', () => toggleMobile(mobile.hidden));
+  for (const b of mobile.querySelectorAll<HTMLButtonElement>('.m-row button')) {
+    b.addEventListener('click', () => {
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      b.setAttribute('aria-expanded', String(open));
+      document.getElementById(b.getAttribute('aria-controls')!)!.hidden = !open;
+    });
+  }
+  window.matchMedia('(min-width: 72rem)').addEventListener('change', (e) => e.matches && toggleMobile(false));
+
+  // theme toggle (initial theme is set by the inline script in <head>)
+  const toggle = header.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+  const root = document.documentElement;
+  const sync = () => toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+  sync();
+  toggle.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('ttpl-theme', next); } catch {}
+    sync();
+  });
+  window.addEventListener('pageshow', sync);
+</script>

@@ -1,0 +1,54 @@
+{
+ "route": "/products",
+ "slug": "products",
+ "section": "products",
+ "bannerLines": [
+  "AUTOMATION",
+  "ENGINEERING",
+  "DRAFTING"
+ ],
+ "banner": "AUTOMATION ENGINEERING DRAFTING",
+ "originalPageClass": "Products",
+ "sidebar": {
+  "heading": "PRODUCTS",
+  "links": [
+   {
+    "label": "Scrubbing System",
+    "href": "/products"
+   },
+   {
+    "label": "Column Internals",
+    "href": "/products/columninternals"
+   },
+   {
+    "label": "Control Panels",
+    "href": "/products/controlpanels"
+   }
+  ],
+  "profile": {
+   "label": "View Experience Profile",
+   "href": "/products/scrubbingprofile"
+  },
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase/showscrubbingsystem"
+ },
+ "heading": "Scrubbing System",
+ "html": "<p>Trans Tech Projects Pvt. Ltd. offers Venturi and Packed Tower Absorbers for removal of gaseous pollutants such as Cl2, ClO2, HCl, SO2, NH3, NOx, H2S, mercaptans, amines. The system can be either combination of venturi and packed tower or can be individual absorbers</p><p>In venturi scrubber, the gaseous stream gets sucked using venturi from the source where it comes in contact with scrubbing liquid. Any particulate matters gets removed at this stage. A high pressure pump is required to generate the suction for the gaseous stream.</p><p>In packed tower, the gaseous stream flows upward through a packed bed while the scrubbing liquid flows downward by gravity over the packing. Packed bed consists of random or high performance packing which provides a close gas-liquid contact.</p><p>The internal components of the tower consist of a packing support plate, a packed bed, a liquid distributor and a mist eliminator. Packed tower absorbers operate at relatively low pressure drops and handle high circulation rates of scrubbing liquid. The tower can be designed for once through operation or to recycle the liquid, depending on the process requirement.</p><p>Venturi &amp; P acked tower absorbers are available in alloy steel, PP / FRP and rubber lined mild steel. The tower internals can be made from polypropylene or any other materials including metals depending on the process conditions.</p><p>A team of expert chemical engineers is available for process design, detail engineering, installation &amp; commissioning.</p>",
+ "gallery": [],
+ "aside": [
+  {
+   "id": "78f7c273bde0"
+  },
+  {
+   "id": "d5b03c492698"
+  }
+ ],
+ "inlineImages": []
+}

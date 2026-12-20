@@ -1,0 +1,64 @@
+{
+ "route": "/",
+ "slug": "index",
+ "section": "home",
+ "bannerLines": [
+  "AUTOMATION",
+  "ENGINEERING",
+  "DRAFTING"
+ ],
+ "banner": "AUTOMATION ENGINEERING DRAFTING",
+ "originalPageClass": "Home",
+ "sidebar": {
+  "heading": "SUCCESS STORIES",
+  "links": [
+   {
+    "label": "Control System Integrator",
+    "href": "/success"
+   },
+   {
+    "label": "Modular Skid Manufacturer",
+    "href": "/success/modularskid"
+   },
+   {
+    "label": "Engineering Firm",
+    "href": "/success/engineeringfirm"
+   },
+   {
+    "label": "Chemical Manufacturing Plant",
+    "href": "/success/manufacturingplant"
+   },
+   {
+    "label": "Scrubbing System",
+    "href": "/success/scrubbingsystem"
+   },
+   {
+    "label": "Testimonials",
+    "href": "/testimonial"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": false
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "Welcome to Trans Tech Projects Pvt. Ltd.",
+ "home": {
+  "paragraphs": [
+   "Trans Tech Projects Pvt. Ltd. is promoted by US graduates and offers a wide range of services such as Project Management, Detail Engineering, Design & Drafting, Automation & Control with expertise in Skid Mounted Package Units, Industrial and Factory Automation, Manufacturing Execution Systems.",
+   "We are an ISO 9001 certified company, and have elaborate procedures for project execution, and testing to meet international quality standards. Our team of 120 qualified professionals has a blend of Managers, Engineers, Programmers, CAD Designers in various disciplines. We have executed detail engineering and automation projects in Oil & Gas, Water / Waste Water, Chemical / Pharmaceutical domains. We believe in long-term relationships with our clients where we work as a cost effective satellite office. We consistently thrive to deliver quality output, stick to project schedules, and always offer very competitive rates! Our Offshore Model has proven to be a cost effective for our satisfied clients all around the world! We have served clients in USA, Canada, Europe, Australia, Middle East and South East Asia."
+  ],
+  "celebrate": "<span class=\"blue\"><strong>Trans </strong></span><span class=\"orange\"><strong>Tech</strong></span> is celebrating <span class=\"orange\"><strong>25th</strong></span> year of serving global customers..........",
+  "celebrateText": "Trans Tech is celebrating 25th year of serving global customers.........."
+ },
+ "html": "",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

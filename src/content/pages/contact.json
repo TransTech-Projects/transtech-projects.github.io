@@ -1,0 +1,115 @@
+{
+ "route": "/contact",
+ "slug": "contact",
+ "section": "contact",
+ "bannerLines": [
+  "CONTACT US"
+ ],
+ "banner": "CONTACT US",
+ "originalPageClass": "Contact",
+ "heading": "Trans Tech Projects Pvt. Ltd.",
+ "contact": {
+  "intro": "Please fill up the following form for any query",
+  "fields": [
+   {
+    "tag": "input",
+    "name": "name",
+    "type": "text",
+    "placeholder": "Name",
+    "required": false
+   },
+   {
+    "tag": "input",
+    "name": "companyName",
+    "type": "text",
+    "placeholder": "Company Name",
+    "required": false
+   },
+   {
+    "tag": "input",
+    "name": "emailAddress",
+    "type": "email",
+    "placeholder": "Email Address",
+    "required": false
+   },
+   {
+    "tag": "input",
+    "name": "phoneNo",
+    "type": "text",
+    "placeholder": "Telephone Number",
+    "required": false
+   },
+   {
+    "tag": "textarea",
+    "name": "address",
+    "type": null,
+    "placeholder": "Address",
+    "required": false
+   },
+   {
+    "tag": "input",
+    "name": "city",
+    "type": "text",
+    "placeholder": "City",
+    "required": false
+   },
+   {
+    "tag": "input",
+    "name": "pincode",
+    "type": "text",
+    "placeholder": "Pin Code",
+    "required": false
+   },
+   {
+    "tag": "input",
+    "name": "state",
+    "type": "text",
+    "placeholder": "State",
+    "required": false
+   },
+   {
+    "tag": "input",
+    "name": "country",
+    "type": "text",
+    "placeholder": "Country",
+    "required": false
+   },
+   {
+    "tag": "textarea",
+    "name": "comment",
+    "type": null,
+    "placeholder": "Comment",
+    "required": false
+   }
+  ],
+  "submit": "Submit",
+  "company": "Trans Tech Projects Pvt. Ltd.",
+  "items": [
+   {
+    "label": "Address:",
+    "lines": [
+     "Plot No.17, Sr .No.13,",
+     "Near Bramha Chaitnya Society,",
+     "Vidnyan Nagar Road,",
+     "Bavdhan, Pune, Maharashtra - 411021, INDIA."
+    ]
+   },
+   {
+    "label": "Telephone:",
+    "lines": [
+     "91-8983002534, 91-8983008534, 91-8446008660"
+    ]
+   },
+   {
+    "label": "E-mail:",
+    "lines": [
+     "info@transtechprojects.com"
+    ]
+   }
+  ]
+ },
+ "html": "",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

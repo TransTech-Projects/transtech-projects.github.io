@@ -1,0 +1,65 @@
+{
+ "route": "/showcase/showcoustomdesign",
+ "slug": "showcase--showcoustomdesign",
+ "section": "showcase",
+ "bannerLines": [
+  "AUTOMATION",
+  "ENGINEERING",
+  "DRAFTING"
+ ],
+ "banner": "AUTOMATION ENGINEERING DRAFTING",
+ "originalPageClass": "Showcase",
+ "sidebar": {
+  "heading": "SHOWCASE",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/showcase"
+   },
+   {
+    "label": "3D Modeling & Piping",
+    "href": "/showcase/showmodeling"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/showcase/showdetailengineering"
+   },
+   {
+    "label": "Custom Design",
+    "href": "/showcase/showcoustomdesign"
+   },
+   {
+    "label": "Scrubbing System",
+    "href": "/showcase/showscrubbingsystem"
+   },
+   {
+    "label": "Column Internals",
+    "href": "/showcase/showcolumninternals"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "heading": "Custom Design",
+ "html": "",
+ "gallery": [
+  {
+   "id": "1f81710a5a82",
+   "caption": "Conveyor"
+  },
+  {
+   "id": "a85f542d0c36",
+   "caption": "Drum Compactor / Washer"
+  },
+  {
+   "id": "21a1a8c92b77",
+   "caption": "Part Modeling"
+  }
+ ],
+ "aside": [],
+ "inlineImages": []
+}

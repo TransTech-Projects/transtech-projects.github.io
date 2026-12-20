@@ -1,0 +1,46 @@
+{
+ "route": "/customers/itfirms",
+ "slug": "customers--itfirms",
+ "section": "customers",
+ "bannerLines": [
+  "IT FIRMS"
+ ],
+ "banner": "IT FIRMS",
+ "originalPageClass": "Customers",
+ "sidebar": {
+  "heading": "CUSTOMERS",
+  "links": [
+   {
+    "label": "Equipment & Systems Manufacturers",
+    "href": "/customers"
+   },
+   {
+    "label": "System Integrators",
+    "href": "/customers/systemintegrators"
+   },
+   {
+    "label": "Engineering & Consulting Companies",
+    "href": "/customers/consultingcompanies"
+   },
+   {
+    "label": "IT Firms",
+    "href": "/customers/itfirms"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "IT Firms",
+ "html": "<p>For software development we have started another company VASP Solutions LLP.</p><p>For more detail of the company please visit it's website <a href=\"https://www.vaspsolutions.com/\" target=\"_blank\" rel=\"noopener noreferrer\">vaspsolutions.com</a></p>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

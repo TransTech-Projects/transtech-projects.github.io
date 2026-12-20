@@ -1,0 +1,113 @@
+{
+ "route": "/showcase",
+ "slug": "showcase",
+ "section": "showcase",
+ "bannerLines": [
+  "AUTOMATION",
+  "ENGINEERING",
+  "DRAFTING"
+ ],
+ "banner": "AUTOMATION ENGINEERING DRAFTING",
+ "originalPageClass": "Showcase",
+ "sidebar": {
+  "heading": "SHOWCASE",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/showcase"
+   },
+   {
+    "label": "3D Modeling & Piping",
+    "href": "/showcase/showmodeling"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/showcase/showdetailengineering"
+   },
+   {
+    "label": "Custom Design",
+    "href": "/showcase/showcoustomdesign"
+   },
+   {
+    "label": "Scrubbing System",
+    "href": "/showcase/showscrubbingsystem"
+   },
+   {
+    "label": "Column Internals",
+    "href": "/showcase/showcolumninternals"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "heading": "Industrial Automation",
+ "html": "",
+ "gallery": [
+  {
+   "id": "2d1cbae861e2",
+   "caption": "Water Treatment Overview"
+  },
+  {
+   "id": "a43ebc1c7f60",
+   "caption": "Waste Water Treatment Plant"
+  },
+  {
+   "id": "5c443071eae4",
+   "caption": "Desalination"
+  },
+  {
+   "id": "3b50c913c3f3",
+   "caption": "Oil & Gas"
+  },
+  {
+   "id": "b758115d4d2f",
+   "caption": "Chemical"
+  },
+  {
+   "id": "108df6aecd6c",
+   "caption": "Airport Baggage Handling"
+  },
+  {
+   "id": "3aca00da2793",
+   "caption": "PLC Panel"
+  },
+  {
+   "id": "62c385658c7a",
+   "caption": "Motor Control Center"
+  },
+  {
+   "id": "87530a8573d5",
+   "caption": "Control Panel"
+  },
+  {
+   "id": "eb050042d07c",
+   "caption": "Panel Layout"
+  },
+  {
+   "id": "8dea73fc27b8",
+   "caption": "Wiring Schematics"
+  },
+  {
+   "id": "c4a07700d317",
+   "caption": "Interconnection Drawings"
+  },
+  {
+   "id": "4b8647e6dc7b",
+   "caption": "RS Logix Ladder"
+  },
+  {
+   "id": "385a4df0f815",
+   "caption": "GE Versapro Ladder"
+  },
+  {
+   "id": "f9bba6f9a9ab",
+   "caption": "C, Ladder & Automation Basic - B&R PLC"
+  }
+ ],
+ "aside": [],
+ "inlineImages": []
+}

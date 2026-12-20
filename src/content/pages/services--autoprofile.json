@@ -1,0 +1,44 @@
+{
+ "route": "/services/autoprofile",
+ "slug": "services--autoprofile",
+ "section": "services",
+ "bannerLines": [],
+ "banner": "",
+ "originalPageClass": "Services",
+ "sidebar": {
+  "heading": "SERVICES",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/services"
+   },
+   {
+    "label": "MES & Software",
+    "href": "/services/software"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/services/detailengineering"
+   },
+   {
+    "label": "Modular Skids Design",
+    "href": "/services/modular"
+   },
+   {
+    "label": "3D Modeling & Drafting",
+    "href": "/services/modeling"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "heading": "Experience Profile",
+ "html": "<h2>Waste Water Treatment Plants</h2><ul><li class=\"project\"><p>Preparation of wiring diagrams, cabinet layouts &amp; control schematics, and development of Ladder Logic as per customer specifications. The SCADA system was iFIX and was developed by the client.</p><p class=\"spec\">PLC : Modicon Quantum SCADA : iFIX</p></li><li class=\"project\"><p>Development of SCADA screens from P &amp; ID's and pictures of existing mimic panels, and implementation of Ladder Logic as per customer specifications.</p><p class=\"spec\">PLC : TI505 SCADA : Wonderware Intouch 7.1</p></li><li class=\"project\"><p>Preparation of wiring drawings, implementation of Ladder Logic, additions in to existing SCADA and new Operator Interface Terminal.</p><p class=\"spec\">PLC : AB Control Logix with Remote I/OSCADA : RS View OIT : Panel View 1000+</p></li><li class=\"project\"><p>Implementation of ladder logic, SCADA development, &amp; CAD Drawings including Panel Layouts, I/O Wiring, Loop Drawings.</p><p class=\"spec\">PLC : Automation Direct 05 &amp; 06 series SCADA : iFIX 3.5</p></li><li class=\"project\"><p>Implementation of ladder logic, SCADA development, &amp; CAD Drawings including Panel Layouts, I/O Wiring, Loop Drawings.</p><p class=\"spec\">PLC : MicroLogix 1500 (3 Nos) SCADA : RS-View OIT :Panel View 300 (2 Nos)</p></li><li class=\"project\"><p>Implementation of ladder logic, SCADA development, OIT development, &amp; CAD Drawings including Panel Layouts, I/O Wiring.</p><p class=\"spec\">PLC : SLC 5/05, MicroLogix 1500 SCADA : RS-View OIT : Panel View 1000</p></li><li class=\"project\"><p>Configuration of SCADA system from P&amp;I Diagrams &amp; I/O List.</p><p class=\"spec\">SCADA : Citect 5.42</p></li></ul><h2>Water Treatment / Desalination Plants</h2><ul><li class=\"project\"><p>Preparation of Logic Diagrams from the Functional Specifications and P &amp; ID's. Implementation of Ladder Logic. The SCADA was developed by the client.</p><p class=\"spec\">PLC : AB Control Logix (3 Nos) SCADA : Intouch 7.1</p></li><li class=\"project\"><p>Implementation of Ladder Logic, SCADA, and CAD electrical drawings.</p><p class=\"spec\">PLC : AB Control Logix (5 Nos) SCADA : Intouch 8</p></li><li class=\"project\"><p>Implementation of Ladder Logic, SCADA, and CAD electrical drawings.</p><p class=\"spec\">PLC : AB Control Logix (2 Nos) SCADA : FIX32</p></li><li class=\"project\"><p>Preparation of wiring diagrams, cabinet layouts, and control schematics, development of Ladder Logic, and SCADA</p><p class=\"spec\">PLC : PLC 5, SCADA : iFIX</p></li></ul><h2>Factory Automation</h2><ul><li class=\"project\"><p>Development of concept, instrumentation, PLC / HMI programming, for a drum cleaning, washing &amp; handling system.</p><p class=\"spec\">Customer: US Based System Integrator</p><p class=\"spec\">PLC : AB Control Logix, HMI: Panelview 1000</p></li><li class=\"project\"><p>Development of concept, instrumentation, PLC programming, PC based data logging software for testing Petrol Pumps. The project involved interfacing with Petrol Pump software on Modbus. It also involved networking of the several test stations on CAN bus. Customer : L &amp; T, Powai.</p><p class=\"spec\">PLC : B&amp;R PP41 (18 Nos), CP476, CP430, PP120 SCADA : Customized Data Logging software developed in VB.</p></li><li class=\"project\"><p>Development of logic in Automation Basic for a Packaging Machine. The SCADA was developed by the client.</p><p class=\"spec\">PLC : B&amp;R System CP260, SCADA : Intouch 7.1</p></li><li class=\"project\"><p>Development of logic for conveying system used for cracker packing. The SCADA was developed by the client.</p><p class=\"spec\">PLC : AB Compact Logix with VFD’s on DeviceNet SCADA : Intouch 9</p></li><li class=\"project\"><p>Implementation of drawings like network drawings, I/O wiring drawings, power wiring drawings for conveying systems used in Auto industry.</p><p class=\"spec\">PLC : Siemens</p></li></ul><h2>Chemical &amp; Pharmaceutical Plants</h2><ul><li class=\"project\"><p>Design of Control Panel &amp; MCC, Control Logic &amp; SCADA Development for Solvent Recovery Plant consisting of Distillation, Thin Film Evaporation, Liquid Liquid Extraction Units. Customer : Technoforce Solutions Ltd., Nashik</p><p class=\"spec\">PLC : GE Fanuc 90-30 SCADA : Cimplicity</p></li><li class=\"project\"><p>Design of Control Panel, Control Logic &amp; HMI Development for a Solvent Recovery unit consisting of Distillation.</p><p class=\"spec\">Customer : US Based System Integrator</p><p class=\"spec\">PLC &amp; HMI: Automation Direct</p></li><li class=\"project\"><p>Design of Control Panel, Control Logic &amp; HMI Development for a Distillation of Methanol &amp; Water.</p><p class=\"spec\">Customer : US Based System Integrator</p><p class=\"spec\">PLC: AB SLC 5/05 HMI: Automation Direct</p></li><li class=\"project\"><p>Preparation of wiring drawings, implementation of Ladder Logic &amp; HMI for Adsorption Unit for Ethanol Purification.</p><p class=\"spec\">Customer : Spectrum Ethers Ltd., Nashik</p><p class=\"spec\">PLC : AB Micrologix</p></li><li class=\"project\"><p>Preparation of wiring drawings, implementation of Ladder Logic, additions in to existing SCADA for Hydrogen Pressure Swing Adsorption Unit. Customer : Alkyl Amines, Kurkumbh.</p><p class=\"spec\">PLC : GE Fanuc 90-30 SCADA : Wonderware 9</p></li><li class=\"project\"><p>Implementation of safeties and interlocks for a plant manufacturing drug intermediates.</p><p class=\"spec\">PLC : AB Micrologix 1500 (2 Nos) OIT : AB Panel View 1000 (2 Nos)</p></li><li class=\"project\"><p>Preparation of wiring drawings, implementation of Ladder Logic, for Air Pre-purification Unit. Customer : Dow Agro-Sciences, Chiplun.</p><p class=\"spec\">PLC : SLC 5/02</p></li><li class=\"project\"><p>Development of SCADA screens from P &amp; ID's &amp; configuration of MTL 8000 I/Os.</p><p class=\"spec\">SCADA : Citect</p></li><li class=\"project\"><p>Preparation of wiring drawings, implementation of Ladder Logic, for Detergent plant.</p><p class=\"spec\">Customer : Vashisti Detergents, Chiplun.</p><p class=\"spec\">PLC : SLC 5/03 OIT : AB Panel View 1400, 1000</p></li></ul><h2>Liquid Handling and Pipe Line Projects</h2><ul><li class=\"project\"><p>Implementation of ladder logic and SCADA for salt pipe line.</p><p class=\"spec\">PLC : AB Micrologix 1500 (5 Nos) SCADA : iFIX 3.5</p></li><li class=\"project\"><p>Implementation of ladder logic and SCADA for Oil Tank Farm Control system.</p><p class=\"spec\">PLC : AB Control Logix SCADA : iFIX 3.5</p></li><li class=\"project\"><p>Implementation of ladder logic and SCADA for Oil Tank Farm Control system.</p><p class=\"spec\">PLC : B &amp; R CP476 SCADA : iFIX 3.0</p></li></ul><h2>Pump Stations</h2><ul><li class=\"project\"><p>Preparation of Panel Layouts, Control diagrams, wiring drawings based on specifications &amp; BOM. Configuration of Screens in OIT and Logic implementation using ladder or function blocks.</p><p class=\"spec\">PLC : MicroLogix / Momentum / Quantum OIT : Magelis / Advantech / PanelView (Approx. 25 Projects)</p></li></ul><h2>Miscellaneous</h2><ul><li class=\"project\"><p>Preparation of wiring drawings, implementation of Ladder Logic, HMI development for Drum Washing Unit.</p><p class=\"spec\">PLC &amp; HMI : Automation Direct</p></li><li class=\"project\"><p>Modification in PLC program for a Gas Plant to incorporate logic changes.</p><p class=\"spec\">PLC : Automation Direct 405</p></li><li class=\"project\"><p>Implementation of Ladder logic for Drink Dispensing Machine</p><p class=\"spec\">PLC : Trilogi</p></li><li class=\"project\"><p>Control of Humidity, CO2, and Temperature in a Green House.</p><p class=\"spec\">PLC : AB Micrologix 1500 SCADA : RS View OIT : Panel View 300</p></li></ul>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

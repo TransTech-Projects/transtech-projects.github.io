@@ -1,0 +1,77 @@
+{
+ "route": "/showcase/showscrubbingsystem",
+ "slug": "showcase--showscrubbingsystem",
+ "section": "showcase",
+ "bannerLines": [
+  "AUTOMATION",
+  "ENGINEERING",
+  "DRAFTING"
+ ],
+ "banner": "AUTOMATION ENGINEERING DRAFTING",
+ "originalPageClass": "Showcase",
+ "sidebar": {
+  "heading": "SHOWCASE",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/showcase"
+   },
+   {
+    "label": "3D Modeling & Piping",
+    "href": "/showcase/showmodeling"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/showcase/showdetailengineering"
+   },
+   {
+    "label": "Custom Design",
+    "href": "/showcase/showcoustomdesign"
+   },
+   {
+    "label": "Scrubbing System",
+    "href": "/showcase/showscrubbingsystem"
+   },
+   {
+    "label": "Column Internals",
+    "href": "/showcase/showcolumninternals"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "heading": "Scrubbing System",
+ "html": "",
+ "gallery": [
+  {
+   "id": "a481fef4747a",
+   "caption": "Scrubbing System"
+  },
+  {
+   "id": "7de473a26054",
+   "caption": "Scrubber"
+  },
+  {
+   "id": "e0a7e149c38f",
+   "caption": "Venturi with Tank"
+  },
+  {
+   "id": "ed0718fea6cd",
+   "caption": "Pumps & Tank"
+  },
+  {
+   "id": "a45949b1a427",
+   "caption": "Control Panel"
+  },
+  {
+   "id": "277531c8212e",
+   "caption": "Operator Interface"
+  }
+ ],
+ "aside": [],
+ "inlineImages": []
+}

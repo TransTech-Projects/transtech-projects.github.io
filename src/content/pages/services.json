@@ -1,0 +1,67 @@
+{
+ "route": "/services",
+ "slug": "services",
+ "section": "services",
+ "bannerLines": [
+  "INDUSTRIAL",
+  "AUTOMATION"
+ ],
+ "banner": "INDUSTRIAL AUTOMATION",
+ "originalPageClass": "Services",
+ "sidebar": {
+  "heading": "SERVICES",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/services"
+   },
+   {
+    "label": "MES & Software",
+    "href": "/services/software"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/services/detailengineering"
+   },
+   {
+    "label": "Modular Skids Design",
+    "href": "/services/modular"
+   },
+   {
+    "label": "3D Modeling & Drafting",
+    "href": "/services/modeling"
+   }
+  ],
+  "profile": {
+   "label": "View Experience Profile",
+   "href": "/services/autoprofile"
+  },
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "Industrial Automation",
+ "html": "<p>Trans Tech's promoters earlier worked with Tata Honeywell Ltd. (now, Honeywell Automation India Ltd.). Both of them have significant experience on execution of Refinery, Power Plant DCS Projects. Trans Tech's Automation team has expertise on all leading platforms of PLC, HMI &amp; SCADA.</p><h2>Our Services include:</h2><ul><li>System Architecture Selection</li><li>PLC / DCS Programming using Ladder Logic, Function Blocks, Structured Text</li><li>Graphic Design for DCS , SCADA and OIT</li><li>Control Panel / Marshalling Cabinet Design</li><li>Panel Wiring / Loop Wiring / Interconnection Drawings</li><li>Preparation of Submittals, O&amp;M, Training Manuals</li></ul><h2>Our expertise:</h2><ul><li>Allen-Bradley: PLC-5, SLC-500, MicroLogix, CompactLogix and ControlLogix</li><li>Modicon: Quantum, Momentum, Compact</li><li>GE Fanuc: Versamax, 90-30 series</li><li>Automation Direct: Series 05, 06, 305, 405</li><li>Siemens: TI505, S7-200, S7-300, S7-400</li><li>B&amp;R: System 2003, 2005, Power Panel</li><li>Mitsubishi : Fx, AnSH</li><li>ABB: Advant</li><li>DCS: Emerson Delta V and Yokogawa CS 3000, Stardom</li></ul><h2>Our expertise in SCADA includes following:</h2><ul><li>SCADA: RS-View32, Fix 32, iFIX, Wonderware, Cimplicity, WinCC, Citect, Lookout</li><li>Historian Systems: iHistorian, INSQL, RSSQL</li><li>Operator Interfaces: Panelview Plus, C-More, Maple, Xycom, Red Lion</li><li>Alarm Dialer Software: Scadalarm, Scadatech</li></ul><h2>Our domain expertise include:</h2><ul><li>Oil &amp; Gas</li><li>Water / Waste Water</li><li>Chemical &amp; Pharmaceutical</li><li>Renewable Energy</li><li>Mixing, batching &amp; blending</li><li>Material Handling</li><li>Packaging and assembly lines</li><li>Machine Vision</li><li>Servo and positioning</li><li>Robots</li></ul><p>Trans Tech has developed a software application in .Net to view control system's real time data via web using standard browsers. We offer 24 hours on line support using latest tools of Desktop Sharing and Video Conferencing.</p>",
+ "gallery": [],
+ "aside": [
+  {
+   "id": "f00ee298d1ac"
+  },
+  {
+   "id": "15e3084a73d6"
+  },
+  {
+   "id": "3aca00da2793"
+  },
+  {
+   "id": "c2fe86407b8a"
+  }
+ ],
+ "inlineImages": []
+}

@@ -1,0 +1,58 @@
+{
+ "route": "/services/modular",
+ "slug": "services--modular",
+ "section": "services",
+ "bannerLines": [
+  "MODULAR",
+  "SKIDS DESIGN"
+ ],
+ "banner": "MODULAR SKIDS DESIGN",
+ "originalPageClass": "Services",
+ "sidebar": {
+  "heading": "SERVICES",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/services"
+   },
+   {
+    "label": "MES & Software",
+    "href": "/services/software"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/services/detailengineering"
+   },
+   {
+    "label": "Modular Skids Design",
+    "href": "/services/modular"
+   },
+   {
+    "label": "3D Modeling & Drafting",
+    "href": "/services/modeling"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "Modular Skids Design",
+ "html": "<p>Trans Tech Projects has expertise in designing modular skids such as pilot plants, solvent recovery systems, washing systems , Clean In Place Units, adsorption systems, scrubbing systems, desalination systems, filtration systems</p><p>Trans Tech has successfully provided services for projects with high temperature, high pressure applications. We can help customer in developing the concept to reality using our strength in process design, detail engineering, automation &amp; control. The skids can be designed considering standard container dimensions so that it can be easily shipped across the globe.</p><p>Our process engineers prepares a detail P&amp;I diagram &amp; equipment layout. Based on the same our designers prepares precise 3D model followed by structural steel, piping isometric or spool drawings with weldmets. The same can be viewed as a movie which gives a very good visualization &amp; understanding for fabrication &amp; assembly team.</p><p>Our Automation team design control panel with layouts, wiring schematics and provide PLC/HMI programming as per the customer's requirement. We assist customer in testing of the programs so that so that the skids becomes a plug &amp; play activity at site.</p>",
+ "gallery": [],
+ "aside": [
+  {
+   "id": "838df846c9c2"
+  },
+  {
+   "id": "1c3a36900f30"
+  }
+ ],
+ "inlineImages": []
+}

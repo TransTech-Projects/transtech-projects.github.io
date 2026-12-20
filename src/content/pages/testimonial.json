@@ -1,0 +1,25 @@
+{
+ "route": "/testimonial",
+ "slug": "testimonial",
+ "section": "testimonial",
+ "bannerLines": [
+  "TESTIMONIALS"
+ ],
+ "banner": "TESTIMONIALS",
+ "originalPageClass": "Testimonial",
+ "sidebar": {
+  "heading": "",
+  "links": [],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "heading": "What customers are saying about us",
+ "html": "<p>I would like to take this opportunity to express my appreciation of working with your team. You are all very professional and we like the quality of your drawings. Thank you!</p><p class=\"cite\"><em>— Project Manager, Control System Integrator in North America</em></p><p>Thank you for staying late to for programming support. You are doing a great job!</p><p class=\"cite\"><em>— Senior Programmer, Control System Integrator in North America</em></p><p>Thanks you for quality work. We have shipped the skid last week.</p><p class=\"cite\"><em>— Project Manager, Oil &amp; Gas Skid Manufacturer in North America</em></p><p>TransTech Team, Thank you for your support for past few months. This was prestigious project for us and your services helped us to deliver it on time.</p><p class=\"cite\"><em>— Project Manager, Water Treatment OEM in North America</em></p><p>I wanted to let you know that you all are doing a wonderful job. Thanks for all your support.</p><p class=\"cite\"><em>— Engineer, consulting engineering company in north america</em></p><p>Thanks for getting these P&amp;ID's done so quickly, and as always for the high quality of your work.</p><p class=\"cite\"><em>— Project Manager, Consulting Engineering Company in North America</em></p>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

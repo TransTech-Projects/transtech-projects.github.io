@@ -1,0 +1,109 @@
+---
+import Icon from './Icon.astro';
+import { IS_PREVIEW, type Page } from '../lib/content';
+
+const { page } = Astro.props as { page: Page };
+const c = page.contact!;
+const email = c.items.find((i) => /mail/i.test(i.label))!.lines[0];
+// Production only: full endpoint URL (including its access code) supplied at build time, never committed.
+const endpoint = IS_PREVIEW ? '' : (import.meta.env.PUBLIC_CONTACT_ENDPOINT ?? '');
+const AUTO: Record<string, string> = { name: 'name', companyName: 'organization', emailAddress: 'email', phoneNo: 'tel', address: 'street-address', city: 'address-level2', pincode: 'postal-code', state: 'address-level1', country: 'country-name', comment: 'off' };
+const HALF = new Set(['name', 'companyName', 'emailAddress', 'phoneNo', 'city', 'pincode', 'state', 'country']);
+const tel = (s: string) => 'tel:+' + s.replace(/[^0-9]/g, '');
+---
+<div class="wrap contact-layout">
+  <div class="form-card">
+    <form data-contact novalidate
+      data-endpoint={endpoint}
+      data-to={email}
+      data-msg-required="All fileds are required to send mail"
+      data-msg-email="Please enter a valid email address."
+      data-msg-sent="Message Sent Successfully"
+      data-msg-error={`The message could not be sent. Please email ${email}.`}
+      data-msg-mailto={`Your email app should open with the message ready to send to ${email}.`}>
+      <p class="intro">{c.intro}</p>
+      <div class="fields">
+        {c.fields.map((f) => (
+          <div class:list={['field', { half: HALF.has(f.name) }]}>
+            <label for={`f-${f.name}`}>{f.placeholder}</label>
+            {f.tag === 'textarea'
+              ? <textarea id={`f-${f.name}`} name={f.name} rows={f.name === 'comment' ? 5 : 3} required autocomplete={AUTO[f.name]}></textarea>
+              : <input id={`f-${f.name}`} name={f.name} type={f.name === 'phoneNo' ? 'tel' : (f.type ?? 'text')} required autocomplete={AUTO[f.name]} />}
+          </div>
+        ))}
+      </div>
+      <div class="form-actions">
+        <button class="btn btn--primary" type="submit">{c.submit}<Icon name="arrow" /></button>
+      </div>
+      <p class="form-status" role="status" aria-live="polite" hidden data-status></p>
+    </form>
+  </div>
+  <aside class="contact-card" aria-labelledby="company">
+    <h2 id="company">{c.company}</h2>
+    <dl>
+      {c.items.map((it) => (
+        <div class="row">
+          <dt>{it.label}</dt>
+          <dd>
+            {/tele/i.test(it.label)
+              ? it.lines.map((line) => <span set:html={line.split(', ').map((n) => `<a class="tel" href="${tel(n)}">${n}</a>`).join(', ')} />)
+              : /mail/i.test(it.label)
+                ? it.lines.map((line) => <span><a href={`mailto:${line}`}>{line}</a></span>)
+                : it.lines.map((line) => <span>{line}</span>)}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </aside>
+</div>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('form[data-contact]');
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+    const d = form.dataset;
+    const show = (msg: string, error: boolean) => {
+      status.textContent = msg;
+      status.classList.toggle('is-error', error);
+      status.setAttribute('role', error ? 'alert' : 'status');
+      status.hidden = false;
+    };
+    form.addEventListener('input', (e) => (e.target as HTMLElement).removeAttribute('aria-invalid'));
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
+      let first: HTMLElement | null = null;
+      let emailBad = false;
+      for (const f of fields) {
+        const empty = !f.value.trim();
+        const badEmail = !empty && f.type === 'email' && !(f as HTMLInputElement).validity.valid;
+        emailBad ||= badEmail;
+        f.setAttribute('aria-invalid', String(empty || badEmail));
+        if ((empty || badEmail) && !first) first = f;
+      }
+      if (first) { show(emailBad && fields.every((f) => f.value.trim()) ? d.msgEmail! : d.msgRequired!, true); first.focus(); return; }
+      const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
+      const payload = { Email: v('emailAddress'), Name: v('name'), Company: v('companyName'), Phone: v('phoneNo'), Fax: '',
+        Address: v('address'), City: v('city'), Pin: v('pincode'), State: v('state'), Country: v('country'), Comment: v('comment') };
+      if (d.endpoint) {
+        button.disabled = true;
+        try {
+          const r = await fetch(d.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+          if (!r.ok) throw new Error(String(r.status));
+          show(d.msgSent!, false);
+          form.reset();
+        } catch {
+          show(d.msgError!, true);
+        } finally {
+          button.disabled = false;
+        }
+        return;
+      }
+      const lines = Object.entries(payload).filter(([k]) => k !== 'Fax').map(([k, val]) => `${k}: ${val}`);
+      const href = `mailto:${d.to}?subject=${encodeURIComponent(`Website enquiry from ${payload.Name}, ${payload.Company}`)}&body=${encodeURIComponent(lines.join('\n'))}`;
+      window.location.href = href;
+      show(d.msgMailto!, false);
+    });
+  }
+</script>

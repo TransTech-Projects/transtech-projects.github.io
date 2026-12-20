@@ -1,0 +1,14 @@
+---
+import Icon from './Icon.astro';
+import { url, type Link } from '../lib/content';
+const { heading, links, route, profile } = Astro.props as { heading: string; links: Link[]; route: string; profile?: Link | null };
+---
+<nav class="section-index" aria-label={`${heading} pages`}>
+  <div class="sticky">
+    <h2 class="index-title">{heading}</h2>
+    <ul class="index-list">
+      {links.map((l) => <li><a href={url(l.href)} aria-current={l.href === route ? 'page' : undefined}>{l.label}</a></li>)}
+    </ul>
+    {profile && <a class="index-profile" href={url(profile.href)}><Icon name="profile" />{profile.label}</a>}
+  </div>
+</nav>

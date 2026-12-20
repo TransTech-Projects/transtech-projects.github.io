@@ -1,0 +1,93 @@
+{
+ "route": "/showcase/showcolumninternals",
+ "slug": "showcase--showcolumninternals",
+ "section": "showcase",
+ "bannerLines": [
+  "AUTOMATION",
+  "ENGINEERING",
+  "DRAFTING"
+ ],
+ "banner": "AUTOMATION ENGINEERING DRAFTING",
+ "originalPageClass": "Showcase",
+ "sidebar": {
+  "heading": "SHOWCASE",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/showcase"
+   },
+   {
+    "label": "3D Modeling & Piping",
+    "href": "/showcase/showmodeling"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/showcase/showdetailengineering"
+   },
+   {
+    "label": "Custom Design",
+    "href": "/showcase/showcoustomdesign"
+   },
+   {
+    "label": "Scrubbing System",
+    "href": "/showcase/showscrubbingsystem"
+   },
+   {
+    "label": "Column Internals",
+    "href": "/showcase/showcolumninternals"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "heading": "Column Internals",
+ "html": "",
+ "gallery": [
+  {
+   "id": "8df7e7812de9",
+   "caption": "Bubble Caps Tray"
+  },
+  {
+   "id": "88820a9b80f2",
+   "caption": "Orifice Distributor"
+  },
+  {
+   "id": "02f3f831363a",
+   "caption": "Distributor"
+  },
+  {
+   "id": "70656d9093d2",
+   "caption": "Bed Limiter"
+  },
+  {
+   "id": "90cd7f8499ea",
+   "caption": "Chimney Tray"
+  },
+  {
+   "id": "05f6b4638fd9",
+   "caption": "Weir Distributor"
+  },
+  {
+   "id": "76a56dddbd6a",
+   "caption": "Support Grid"
+  },
+  {
+   "id": "0856343a0800",
+   "caption": "Distributors - PTFE"
+  },
+  {
+   "id": "f3c7cb158624",
+   "caption": "Gas Injection Support Plate - Inconel 825"
+  },
+  {
+   "id": "c511611c06ca",
+   "caption": "Demister Pads - SS316"
+  }
+ ],
+ "aside": [],
+ "inlineImages": []
+}

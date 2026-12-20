@@ -1,0 +1,47 @@
+{
+ "route": "/success",
+ "slug": "success",
+ "section": "success",
+ "bannerLines": [
+  "SUCCESS",
+  "STORIES"
+ ],
+ "banner": "SUCCESS STORIES",
+ "originalPageClass": "Success",
+ "sidebar": {
+  "heading": "SUCCESS STORIES",
+  "links": [
+   {
+    "label": "Control System Integrator",
+    "href": "/success"
+   },
+   {
+    "label": "Modular Skid Manufacturer",
+    "href": "/success/modularskid"
+   },
+   {
+    "label": "Engineering Firm",
+    "href": "/success/engineeringfirm"
+   },
+   {
+    "label": "Chemical Manufacturing Plant",
+    "href": "/success/manufacturingplant"
+   },
+   {
+    "label": "Scrubbing System",
+    "href": "/success/scrubbingsystem"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "heading": "Control System Integrator",
+ "html": "<p>Control System Integrator was looking for options for Panel Drawings and PLC / SCADA programming to take care of their peak loads</p><p>We have now been working with this client for past few years as extended team to take care of their additional load when their in-house team gets busy.</p><p>We have been providing following services</p><ul><li>Panel Design</li><li>Wiring Drawings</li><li>Loop Drawings</li><li>PDF Submittals</li><li>PLC / SCADA Programming</li></ul><p>Our services provided flexibility to client in terms of resources to manage their peak workload. Their in-house team is happy as they get support as and when required even at short notice.</p>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

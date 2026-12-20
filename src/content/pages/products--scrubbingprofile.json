@@ -1,0 +1,39 @@
+{
+ "route": "/products/scrubbingprofile",
+ "slug": "products--scrubbingprofile",
+ "section": "products",
+ "bannerLines": [
+  "SCRUBBING",
+  "SYSTEM"
+ ],
+ "banner": "SCRUBBING SYSTEM",
+ "originalPageClass": "Products",
+ "sidebar": {
+  "heading": "PRODUCTS",
+  "links": [
+   {
+    "label": "Scrubbing System",
+    "href": "/products"
+   },
+   {
+    "label": "Column Internals",
+    "href": "/products/columninternals"
+   },
+   {
+    "label": "Control Panels",
+    "href": "/products/controlpanels"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "heading": "Experience Profile",
+ "html": "<ul><li class=\"project\"><p>Venturi Scrubber for removal of Ammonia vapors generated from a drum filling system</p><p class=\"spec\">Client : Alkyl Amines Ltd, Pune</p></li><li class=\"project\"><p>Scrubbing System for a caprolcatum plant</p><p class=\"spec\">Client : Centuri Enka Ltd., Pune</p></li><li class=\"project\"><p>SO2 Absorption System to produce H2SO3 Solution</p><p class=\"spec\">Client : Riddhi Siddhi Gluco Biols Ltd., Gokak</p></li><li class=\"project\"><p>Wet Gas Scrubber for PSM Plant</p><p class=\"spec\">Client : Vashishti Detergent Ltd., Chiplun</p></li><li class=\"project\"><p>HCl &amp; SO2 Scrubbing Systems (4 Nos)</p><p class=\"spec\">Client : Shri Nicoset Chemicals Ltd., Ankaleshwar</p></li><li class=\"project\"><p>HCl Scrubber for HCl Fumes generated from Reactor</p><p class=\"spec\">Client : Hindustan Lever Ltd., Taloja</p></li><li class=\"project\"><p>HCl Scrubber in PP/FRP (Design Pressure: 2.5 b qar g) for HCl Fumes</p><p class=\"spec\">Client : Gujrat Flurochemicals Ltd., Baroda</p></li><li class=\"project\"><p>SO2 Scrubber for Sulphonation Plant</p><p class=\"spec\">Client : Vashishti Detergent Ltd., Chiplun</p></li><li class=\"project\"><p>Scrubber for P2S5 Dust &amp; H2S Gas</p><p class=\"spec\">Client : Cynamide Agro Ltd., Valsad</p></li><li class=\"project\"><p>Moisture Removal System consisting of Cyclone &amp; Blowers</p><p class=\"spec\">Client : Hindustan Lever Ltd., Khamgaon, Orai, Pondichery, Sumerpur, Himachal, Silvassa</p></li><li class=\"project\"><p>Fume Extraction System for Welding Electrode Pickling Unit</p><p class=\"spec\">Client : Advani OrelikonLtd., Ahamadnagar</p></li><li class=\"project\"><p>HCl Absorption System</p><p class=\"spec\">Client : Industrial Perfumes Ltd., Chiplun</p></li><li class=\"project\"><p>HCl and SO2 Absorption System</p><p class=\"spec\">Client : Searle India Ltd., Panoli</p><p class=\"spec\">Consultant : Kvaerner Powergas India Ltd.</p></li><li class=\"project\"><p>Emergency Chlorine Absorption System</p><p class=\"spec\">Client : Gwalior Chemicals Ltd., Nagada</p><p class=\"spec\">Consultant : Kvaerner Powergas India Ltd.</p></li><li class=\"project\"><p>Centrifugal Fan in PP / FRP Construction</p><p class=\"spec\">Client : Agrimore Ltd., Atul, Gujrat</p></li></ul>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

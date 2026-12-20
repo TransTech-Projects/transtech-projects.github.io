@@ -1,0 +1,47 @@
+{
+ "route": "/customers/systemintegrators",
+ "slug": "customers--systemintegrators",
+ "section": "customers",
+ "bannerLines": [
+  "SYSTEM",
+  "INTEGRATORS"
+ ],
+ "banner": "SYSTEM INTEGRATORS",
+ "originalPageClass": "Customers",
+ "sidebar": {
+  "heading": "CUSTOMERS",
+  "links": [
+   {
+    "label": "Equipment & Systems Manufacturers",
+    "href": "/customers"
+   },
+   {
+    "label": "System Integrators",
+    "href": "/customers/systemintegrators"
+   },
+   {
+    "label": "Engineering & Consulting Companies",
+    "href": "/customers/consultingcompanies"
+   },
+   {
+    "label": "IT Firms",
+    "href": "/customers/itfirms"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "System Integrators",
+ "html": "<p>System Integrators (SI) &amp; Electrical Contractors who are providing systems for Water / Waste Water Treatment Plants, Food &amp; Beverages, Material Handling, Chemical &amp; Pharmaceutical Plants, Building Automation projects can avail help from us to reduce their costs &amp; quick turnaround for submittals &amp; programming.</p><h2>How can we help?</h2><ul><li>Submittals consisting of pdf cutsheets for Panel Devices, Field Instruments</li><li>MCC &amp; Control Panel Layouts, Wiring Schematics, Conduit Schedule, Loop Drawings</li><li>SCADA / OIT Screen Generation, Animation, Report Generation, Historical Data Archiving</li><li>PLC Programming &amp; Documentation</li><li>Preparation of Training Manuals, Operation &amp; Maintenance Manuals</li><li>Assistance in Proposal Making</li></ul>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

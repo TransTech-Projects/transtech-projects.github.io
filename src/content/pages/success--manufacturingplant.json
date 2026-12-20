@@ -1,0 +1,47 @@
+{
+ "route": "/success/manufacturingplant",
+ "slug": "success--manufacturingplant",
+ "section": "success",
+ "bannerLines": [
+  "SUCCESS",
+  "STORIES"
+ ],
+ "banner": "SUCCESS STORIES",
+ "originalPageClass": "Success",
+ "sidebar": {
+  "heading": "SUCCESS STORIES",
+  "links": [
+   {
+    "label": "Control System Integrator",
+    "href": "/success"
+   },
+   {
+    "label": "Modular Skid Manufacturer",
+    "href": "/success/modularskid"
+   },
+   {
+    "label": "Engineering Firm",
+    "href": "/success/engineeringfirm"
+   },
+   {
+    "label": "Chemical Manufacturing Plant",
+    "href": "/success/manufacturingplant"
+   },
+   {
+    "label": "Scrubbing System",
+    "href": "/success/scrubbingsystem"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "heading": "Chemical Manufacture Plant",
+ "html": "<p>Local Chemical Manufacturing Company was looking for engineering help for relocation of existing plant to another existing plant and addition of new plant for new products.</p><p>We have provided detail engineering services including 3D Modeling of the plant, Utility Design, Electrical &amp; Instrumentation Engineering, Civil &amp; Structural Design, Procurement Support, Site supervision support.</p><p>The project consists of 6 plants including modifications in existing utilities / pipe rack. It was executed in steps over a period of 1 year.</p>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

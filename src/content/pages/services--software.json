@@ -1,0 +1,64 @@
+{
+ "route": "/services/software",
+ "slug": "services--software",
+ "section": "services",
+ "bannerLines": [
+  "MES &",
+  "SOFTWARE"
+ ],
+ "banner": "MES & SOFTWARE",
+ "originalPageClass": "Services",
+ "sidebar": {
+  "heading": "SERVICES",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/services"
+   },
+   {
+    "label": "MES & Software",
+    "href": "/services/software"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/services/detailengineering"
+   },
+   {
+    "label": "Modular Skids Design",
+    "href": "/services/modular"
+   },
+   {
+    "label": "3D Modeling & Drafting",
+    "href": "/services/modeling"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase"
+ },
+ "heading": "MES & Software",
+ "html": "<h2>Manufacturing Execution Systems</h2><ul><li>Production monitoring and reporting</li><li>Downtime monitoring</li><li>Date and time stamping of activities</li><li>Recipe management</li><li>Data acquisition and archival</li><li>Inventory control &amp; tracking systems</li><li>Resource allocation and status</li><li>Operations/detail scheduling</li><li>Document control</li><li>Product tracking and genealogy</li><li>Labor management</li><li>Quality management</li><li>Process management</li><li>Maintenance management</li><li>Performance analysis</li></ul><h2>We offer software development services such as</h2><ul><li>Custom software development</li><li>Smartphone App development</li><li>Software Systems Maintenance and Support</li></ul><p>We provide these services through our associate company, VASP Solutions LLP.</p><p>Please visit <a href=\"https://www.vaspsolutions.com/\" target=\"_blank\" rel=\"noopener noreferrer\">vaspsolutions.com</a> to know more about services and offerings.</p>",
+ "gallery": [],
+ "aside": [
+  {
+   "id": "3c0936feaff1"
+  },
+  {
+   "id": "b258fdbb9b76"
+  },
+  {
+   "id": "b4e97a960a5e"
+  },
+  {
+   "id": "c8dbc6ed87b7"
+  }
+ ],
+ "inlineImages": []
+}

@@ -1,0 +1,70 @@
+{
+ "route": "/services/detailengineering",
+ "slug": "services--detailengineering",
+ "section": "services",
+ "bannerLines": [
+  "DETAIL",
+  "ENGINEERING"
+ ],
+ "banner": "DETAIL ENGINEERING",
+ "originalPageClass": "Services",
+ "sidebar": {
+  "heading": "SERVICES",
+  "links": [
+   {
+    "label": "Industrial Automation",
+    "href": "/services"
+   },
+   {
+    "label": "MES & Software",
+    "href": "/services/software"
+   },
+   {
+    "label": "Detail Engineering",
+    "href": "/services/detailengineering"
+   },
+   {
+    "label": "Modular Skids Design",
+    "href": "/services/modular"
+   },
+   {
+    "label": "3D Modeling & Drafting",
+    "href": "/services/modeling"
+   }
+  ],
+  "profile": {
+   "label": "View Experience Profile",
+   "href": "/services/engprofile"
+  },
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase/showdetailengineering"
+ },
+ "heading": "Detail Engineering",
+ "html": "<p>Our multi-disciplinary engineering staff with chemical, mechanical, instrumentation, electrical &amp; civil engineering expertise, enables us to develop client's concept to fruitful completion. Trans Tech has served refinery, power, chemical and pharmaceutical projects all over the world.</p><p>We have expertise in Waste Water &amp; Water Treatment Plants, Distillation &amp; Solvent Recovery Systems, Adsorption &amp; Absorption Systems, Pilot Plants, Customized Package Skids, Special Purpose Machines and Residential, Commercial &amp; Industrial Properties.</p><h2>Process</h2><ul><li>Unit Operations Design</li><li>P &amp; IDs, Equipment Layouts, Datasheets</li><li>Utility Sizing and Distribution Diagrams</li><li>Line Sizing, Hydraulic Calculations</li><li>Insulation Calculations with Material Take Off</li></ul><h2>Piping &amp; Mechanical</h2><ul><li>3D Modeling, Piping Layouts (Tools: CADWorx)</li><li>Isometric with Material Take Off (Tools: ISOGEN)</li><li>Stress Analysis using (Tools: CAESAR)</li><li>Pressure Vessel &amp; Heat Exchanger Design (Tools: PVElite)</li><li>Fabrication &amp; Assembly Drawings</li></ul><h2>Civil &amp; Structural</h2><ul><li>Structure Design, Dynamic Analysis (Tools: StaadPro)</li><li>Foundation Load Calculations.</li><li>Detail Fabrication Drawings</li></ul><h2>Instrumentation &amp; Electrical</h2><ul><li>Instrument Specifications</li><li>Instrument Hook-up &amp; Standard Installation Diagrams</li><li>Junction Box and Cable Schedule with Material Take Off</li><li>Control System Design (PLC / SCADA and DCS) &amp; Programming</li><li>Logic Diagrams, Alarms &amp; Safety Interlocks</li><li>Plant Wide Power Distribution Drawings</li><li>Motor Control Center Design</li><li>Plant Lighting Schemes</li></ul>",
+ "gallery": [],
+ "aside": [
+  {
+   "id": "b59fa5561cef"
+  },
+  {
+   "id": "ecf9baaf1d2f"
+  },
+  {
+   "id": "17c381d8f817"
+  },
+  {
+   "id": "82931d126368"
+  },
+  {
+   "id": "55d33da15da0"
+  }
+ ],
+ "inlineImages": []
+}

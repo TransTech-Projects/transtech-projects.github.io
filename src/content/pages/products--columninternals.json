@@ -1,0 +1,50 @@
+{
+ "route": "/products/columninternals",
+ "slug": "products--columninternals",
+ "section": "products",
+ "bannerLines": [
+  "COLUMN",
+  "INTERNALS"
+ ],
+ "banner": "COLUMN INTERNALS",
+ "originalPageClass": "Products",
+ "sidebar": {
+  "heading": "PRODUCTS",
+  "links": [
+   {
+    "label": "Scrubbing System",
+    "href": "/products"
+   },
+   {
+    "label": "Column Internals",
+    "href": "/products/columninternals"
+   },
+   {
+    "label": "Control Panels",
+    "href": "/products/controlpanels"
+   }
+  ],
+  "profile": {
+   "label": "View Experience Profile",
+   "href": "/products/columnprofile"
+  },
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "showcase": {
+  "label": "SHOWCASE",
+  "href": "/showcase/showcolumninternals"
+ },
+ "heading": "Column Internals",
+ "html": "<p>The performance of packed columns that use modern high efficiency packing is closely related to the performance of the column internals such as liquid distributors, collectors, support plates &amp; mist eliminators</p><p>TransTech offers a series of column internals to be used with random and structured packing. These internals are specifically designed and selected to maximise the performance of the packing and can be effectively used in various combinations.</p><p>Column internals are available in metal, thermoplastic &amp; teflon for applications in corrosive, hot and pressurised systems found in chemical, hydrocarbon processing and gas-liquid absorption units.</p><p>TransTech also supply various random packing suitable for your application. Backed up by experienced chemical engineers, we provide total solutions for new systems or modification of existing systems for efficient operation.</p>",
+ "gallery": [],
+ "aside": [
+  {
+   "id": "2677d0c33a12"
+  }
+ ],
+ "inlineImages": []
+}

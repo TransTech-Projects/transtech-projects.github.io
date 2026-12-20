@@ -1,0 +1,39 @@
+{
+ "route": "/products/columnprofile",
+ "slug": "products--columnprofile",
+ "section": "products",
+ "bannerLines": [
+  "COLUMN",
+  "INTERNALS"
+ ],
+ "banner": "COLUMN INTERNALS",
+ "originalPageClass": "Products",
+ "sidebar": {
+  "heading": "PRODUCTS",
+  "links": [
+   {
+    "label": "Scrubbing System",
+    "href": "/products"
+   },
+   {
+    "label": "Column Internals",
+    "href": "/products/columninternals"
+   },
+   {
+    "label": "Control Panels",
+    "href": "/products/controlpanels"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": true,
+   "contactDetails": true
+  }
+ },
+ "heading": "Experience Profile",
+ "html": "<ul><li class=\"project\"><p>Design and Manufacturing of Feed Diffuser, Liquid Distributor Tray in Stainless Steel for Catalytic Reactors</p><p class=\"spec\">Client: Lloyds Steel Ltd., Mumbai</p></li><li class=\"project\"><p>Design and Manufacturing of Column Internals in PTFE</p><p class=\"spec\">Client: Aquapharm Chemical Co. Ltd., Mahad</p><p class=\"spec\">Consultant: Kaverener Power Gas Ltd., Pune</p></li><li class=\"project\"><p>Design and Manufacturing of Orifice Pan Type Distributor, Gas Injection Support Plate &amp; Bed Limiter in Polypropylene</p><p class=\"spec\">Client: Gujrat Flurochemicals Ltd., Baroda</p></li><li class=\"project\"><p>Design and Manufacturing of Distributors, Support Grids in Carbon Steel</p><p class=\"spec\">Client: Dorf Ketal Ltd., Mumbai</p></li><li class=\"project\"><p>Design and Manufacturing of Pipe Distributors &amp; Gas Injection Support Plates in SS 304</p><p class=\"spec\">Client: Max India Ltd., Mysore</p></li><li class=\"project\"><p>Design and Manufacturing of Column Internals for NOx Scrubber in Stainless Steel</p><p class=\"spec\">Client: ICI India Ltd., Valsad</p></li><li class=\"project\"><p>Design and Manufacturing of Distributors, Support Grids in Polypropylene</p><p class=\"spec\">Client: Nirmal Colorants Ltd., Roha</p></li><li class=\"project\"><p>Design and Manufacturing of Column Internals for HF Absorber and Distillation Columns in PTFE</p><p class=\"spec\">Client: Gujrat Flurochemicals Ltd., Baroda</p></li><li class=\"project\"><p>Design and Manufacturing of Bubble Cap Trays for sulphuric acid scrubber in Statinless Steel</p><p class=\"spec\">Client: Gujarat State Fertilizers &amp; Chemicals Ltd., Baroda</p></li><li class=\"project\"><p>Design and Supply of Column Internals of diameter 1m for MEA Stripping Column in Stainless Steel</p><p class=\"spec\">Client: HPCL, Mumbai</p></li></ul>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}

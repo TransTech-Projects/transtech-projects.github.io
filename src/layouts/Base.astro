@@ -1,0 +1,90 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/archivo/wdth-italic.css';
+import '../styles/global.css';
+import fontLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Lightbox from '../components/Lightbox.astro';
+import { url, IS_PREVIEW, site, mediaSrc } from '../lib/content';
+import { getImage } from 'astro:assets';
+
+type Props = { title: string; description: string; route: string; sheetTitle?: string; ogImage?: string };
+const { title, description, route, sheetTitle, ogImage } = Astro.props as Props;
+const OFFICIAL = 'https://www.transtechprojects.com';
+const og = ogImage ? await getImage({ src: mediaSrc(ogImage).src, width: 1200, format: 'jpg', quality: 80 }) : null;
+const ogUrl = og ? new URL(og.src, Astro.site).href : undefined;
+const pageUrl = new URL(url(route), Astro.site).href;
+const org = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Trans Tech Projects Pvt. Ltd.',
+  url: OFFICIAL + '/',
+  email: site.contactDetails[2].lines[0],
+  telephone: site.contactDetails[1].lines.map((l) => '+' + l.replace(/[^0-9]/g, '')),
+  address: { '@type': 'PostalAddress', streetAddress: 'Plot No.17, Sr .No.13, Near Bramha Chaitnya Society, Vidnyan Nagar Road, Bavdhan', addressLocality: 'Pune', addressRegion: 'Maharashtra', postalCode: '411021', addressCountry: 'IN' },
+};
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {IS_PREVIEW ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={OFFICIAL + (route === '/' ? '/' : route)} />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f8f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0c1834" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href={url('/favicon.ico')} sizes="any" />
+    <link rel="preload" href={fontLatin} as="font" type="font/woff2" crossorigin />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Trans Tech Projects Pvt. Ltd." />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
+    {ogUrl && <meta property="og:image" content={ogUrl} />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      (function () {
+        var r = document.documentElement;
+        function apply() {
+          var t = null;
+          try { t = localStorage.getItem('ttpl-theme'); } catch (e) {}
+          r.dataset.theme = t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        }
+        apply();
+        addEventListener('pageshow', function (e) { if (e.persisted) apply(); });
+        addEventListener('storage', function (e) { if (e.key === 'ttpl-theme') apply(); });
+      })();
+    </script>
+    <script type="application/ld+json" set:html={JSON.stringify(org)} />
+  </head>
+  <body data-route={route}>
+    <div class="page">
+      <a class="skip" href="#main">Skip to content</a>
+      {IS_PREVIEW && (
+        <div class="preview-bar" role="note">
+          <div class="wrap">
+            <span>Design preview of the new Trans Tech Projects website.</span>
+            <a href={OFFICIAL + '/'}>Visit the official site at www.transtechprojects.com</a>
+          </div>
+        </div>
+      )}
+      <Header route={route} />
+      <main id="main" tabindex="-1">
+        <slot />
+      </main>
+      <Footer sheetTitle={sheetTitle} />
+    </div>
+    <Lightbox />
+    {!IS_PREVIEW && (
+      <script is:inline>
+        if (/(^|\.)transtechprojects\.com$/.test(location.hostname)) {
+          window.sc_project = 634598; window.sc_invisible = 0; window.sc_security = '6c40d2d6';
+          var s = document.createElement('script'); s.async = true; s.src = 'https://statcounter.com/counter/counter.js'; document.body.appendChild(s);
+        }
+      </script>
+    )}
+  </body>
+</html>

@@ -1,0 +1,69 @@
+---
+import { site, url, imgHtml, nav } from '../lib/content';
+import { MENUS } from '../lib/nav';
+
+const { sheetTitle } = Astro.props as { sheetTitle?: string };
+const b = site.brand;
+const logoLight = await imgHtml(b.logoLight, { sizes: '8rem', trim: true, cls: 'logo logo--light', alt: 'Trans Tech Projects Pvt. Ltd., an ISO 9001:2015 company' });
+const logoDark = await imgHtml(b.logoBanner, { sizes: '8rem', trim: true, cls: 'logo logo--dark', alt: 'Trans Tech Projects Pvt. Ltd., an ISO 9001:2015 company' });
+const emblemLight = await imgHtml(b.emblemLight, { sizes: '4rem', trim: true, cls: 'tb-emblem-light' });
+const emblemDark = await imgHtml(b.emblemDark, { sizes: '4rem', trim: true, cls: 'tb-emblem-dark' });
+const ignition = await imgHtml(b.ignition, { sizes: '4.25rem' });
+const [address, phones, email] = site.contactDetails;
+const tel = (s: string) => 'tel:+' + s.replace(/[^0-9]/g, '');
+const extra = nav.filter((n) => ['/offshore', '/careers', '/contact'].includes(n.href));
+const year = 2026;
+---
+<footer class="site-footer">
+  <div class="wrap tb">
+    <div class="tb-cell tb-brand">
+      <a class="logo-wrap" href={url('/')} aria-label="Trans Tech Projects Pvt. Ltd., home page"><Fragment set:html={logoLight + logoDark} /></a>
+      <p class="tb-tagline">{site.strings.tagline.map((t) => <span>{t}</span>)}</p>
+      <div class="tb-badges"><Fragment set:html={emblemLight + emblemDark + ignition} /></div>
+    </div>
+    <div class="tb-cell">
+      <h2 class="tb-label">{address.heading}</h2>
+      <address>{address.lines.map((l) => <span>{l}</span>)}</address>
+    </div>
+    <div class="tb-cell">
+      <h2 class="tb-label">{phones.heading}</h2>
+      <p class="tb-lines">{phones.lines.map((l) => <span><a class="tel" href={tel(l)}>{l}</a></span>)}</p>
+    </div>
+    <div class="tb-cell">
+      <h2 class="tb-label">{email.heading}</h2>
+      <p class="tb-lines">{email.lines.map((l) => <span><a href={`mailto:${l}`}>{l}</a></span>)}</p>
+    </div>
+    <nav class="tb-cell tb-nav" aria-label="Footer">
+      <div>
+        <h2 class="tb-label">{MENUS['/services'][0].heading}</h2>
+        <ul>{site.shortcuts.map((s) => <li><a href={url(s.href)}>{s.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="tb-label">{MENUS['/products'][0].heading}</h2>
+        <ul>{MENUS['/products'][0].links.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="tb-label">{MENUS['/about'][0].heading}</h2>
+        <ul>
+          {MENUS['/about'][0].links.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}
+          {extra.map((l) => <li><a href={url(l.href)}><span class="case-sentence">{l.label}</span></a></li>)}
+        </ul>
+      </div>
+      <div>
+        <h2 class="tb-label">{MENUS['/customers'][0].heading}</h2>
+        <ul>{MENUS['/customers'][0].links.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2 class="tb-label">{site.homeSidebar.heading}</h2>
+        <ul>{site.homeSidebar.links.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}</ul>
+      </div>
+    </nav>
+    <div class="tb-cell tb-legal">
+      <p>© Copyright <span data-year>{year}</span> All Rights Reserved. Powered by : <a href={url(site.footer.companyHref)}>{site.footer.company}</a></p>
+      {sheetTitle && <p class="tb-sheet" aria-hidden="true">{sheetTitle}</p>}
+    </div>
+  </div>
+</footer>
+<script>
+  for (const el of document.querySelectorAll('[data-year]')) el.textContent = String(new Date().getFullYear());
+</script>

@@ -1,0 +1,47 @@
+{
+ "route": "/success/engineeringfirm",
+ "slug": "success--engineeringfirm",
+ "section": "success",
+ "bannerLines": [
+  "SUCCESS",
+  "STORIES"
+ ],
+ "banner": "SUCCESS STORIES",
+ "originalPageClass": "Success",
+ "sidebar": {
+  "heading": "SUCCESS STORIES",
+  "links": [
+   {
+    "label": "Control System Integrator",
+    "href": "/success"
+   },
+   {
+    "label": "Modular Skid Manufacturer",
+    "href": "/success/modularskid"
+   },
+   {
+    "label": "Engineering Firm",
+    "href": "/success/engineeringfirm"
+   },
+   {
+    "label": "Chemical Manufacturing Plant",
+    "href": "/success/manufacturingplant"
+   },
+   {
+    "label": "Scrubbing System",
+    "href": "/success/scrubbingsystem"
+   }
+  ],
+  "profile": null,
+  "extras": {
+   "emblem": true,
+   "ignition": false,
+   "contactDetails": true
+  }
+ },
+ "heading": "Engineering Firm",
+ "html": "<h2>P&amp;ID Revamp Project:</h2><p>An engineering firm approached us for providing support on large project of P&amp;ID revamp project using Cadworx P&amp;ID. We have provided support with team of 4 and ramped upto 12 resources for peak load. The project consists of many units. Each unit has different steps of drafting based on old P&amp;IDs as per new standards, Field walkdown checking and final updation of P&amp;IDs with database checking.</p><p>The project duration was 1 &amp; ½ years and successfully executed by our team as an extended team of engineering firm.</p><p>Our services have provided flexibility in terms of resources and cost effectiveness.</p><h2>As build drawings:</h2><p>An engineering firm approached us for providing drafting support on large project of updating As-build drawings for all disciplines – P&amp;IDs, Piping, Electrical &amp; Instrumentation, Civil &amp; Structural.</p><p>The project duration was about 6 months and successfully executed by our team as an extended team of engineering firm.</p><p>Our services made our client and end user happy to execute the project within tight budget</p>",
+ "gallery": [],
+ "aside": [],
+ "inlineImages": []
+}
