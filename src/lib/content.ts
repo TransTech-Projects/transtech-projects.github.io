@@ -118,14 +118,17 @@ export async function renderBody(html: string): Promise<string> {
   for (const id of new Set(ids)) {
     const { entry } = mediaSrc(id);
     const img = await imgHtml(id, { sizes: `(min-width: 72rem) min(${Math.min(entry.width, 760)}px, 44rem), 92vw` });
-    rendered.set(id, `<figure class="inline-figure" style="--w:${entry.width}px">${img}</figure>`);
+    // Large drawings and infographics open full size in the lightbox.
+    const body = entry.width > 1200 ? `<a href="${await largeUrl(id, 3000)}" data-lightbox="inline-${id}" data-caption="${escAttr(altFor(id))}">${img}</a>` : img;
+    rendered.set(id, `<figure class="inline-figure" style="--w:${entry.width}px">${body}</figure>`);
   }
   // Links that wrap a single image keep the image as a plain <img> (a <figure> may not sit inside <a> in phrasing contexts)
   let out = html.replace(/<a ([^>]+)><ttpl-media id="([0-9a-f]{12})"><\/ttpl-media><\/a>/g, (_m, attrs, id) =>
     `<a ${attrs} class="image-link">${rendered.get(id)!.replace(/^<figure[^>]*>|<\/figure>$/g, '')}</a>`);
   out = out.replace(/<ttpl-media id="([0-9a-f]{12})"><\/ttpl-media>/g, (_m, id) => rendered.get(id)!);
-  // Internal links get the deployment base
-  out = out.replace(/href="(\/[^"]*)"/g, (_m, h) => `href="${url(h)}"`);
+  // Internal links from the original content get the deployment base (generated asset URLs already have it)
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  out = out.replace(/href="(\/[^"]*)"/g, (m, h: string) => (base && (h === base || h.startsWith(base + '/')) ? m : `href="${url(h)}"`));
   return out;
 }
 

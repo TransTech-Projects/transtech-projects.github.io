@@ -86,6 +86,18 @@ test('showcase lightbox: open, next, previous, Escape @all', async ({ page }) =>
   await expect(dlg).toBeHidden();
 });
 
+test('the offshore infographic opens full size @all', async ({ page }) => {
+  await page.goto(pageUrl('/offshore'));
+  const link = page.locator('.inline-figure a[data-lightbox]');
+  await expect(link).toHaveCount(1);
+  const res = await page.request.get(new URL(await link.getAttribute('href'), page.url()).href);
+  expect(res.status()).toBe(200);
+  await link.click();
+  await expect(page.locator('dialog.lightbox')).toBeVisible();
+  await expect.poll(() => page.locator('[data-lb-img]').evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(1500);
+  await page.keyboard.press('Escape');
+});
+
 test('page figures open in the lightbox @all', async ({ page }) => {
   await page.goto(pageUrl('/services'));
   await page.locator('.figures a').first().click();

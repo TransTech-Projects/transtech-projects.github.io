@@ -429,7 +429,9 @@ body.nav-open { overflow: hidden; }
 }
 
 /* grouped long pages (experience profiles, multi-part stories) */
-.prose.grouped { max-width: none; }
+.prose.grouped { max-width: 82ch; }
+.prose.grouped.cols { max-width: none; }
+.prose:has(table) { max-width: 62rem; }
 .prose.grouped .block { break-inside: avoid; padding: 1.25rem 1.35rem 0.4rem; border: 1px solid var(--line); background: var(--sheet); margin: 0 0 1.25rem; }
 .prose.grouped .block h2 { margin: 0 0 0.75rem; font-size: var(--fs-md); padding-bottom: 0.7rem; border-bottom: 1px solid var(--line); }
 @media (min-width: 52rem) { .prose.grouped.cols { columns: 2 22rem; column-gap: 1.25rem; } }
@@ -596,3 +598,20 @@ a.tel { white-space: nowrap; }
 .prose li.project p { margin: 0; }
 .prose li.project .spec { margin-top: 0.35rem; font-size: var(--fs-sm); color: var(--muted); font-weight: 560; }
 .prose.grouped li.project + li.project { padding-top: 0.9rem; border-top: 1px dashed var(--line); }
+
+/* contact side card on pages without a section index (as on the original sidebar) */
+.side-card .sticky { display: grid; gap: 1.25rem; }
+.side-emblem img { width: 7rem; height: auto; }
+.side-card dl { margin: 0; border: 1px solid var(--line-strong); background: var(--sheet); }
+.side-card .row { padding: 0.9rem 1.1rem; border-bottom: 1px solid var(--line); }
+.side-card .row:last-child { border-bottom: 0; }
+.side-card dt { font-size: var(--fs-xs); font-weight: 650; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 0.3rem; font-stretch: 110%; }
+.side-card dd { margin: 0; color: var(--ink); font-size: var(--fs-sm); }
+.side-card dd span { display: block; }
+.side-card a { color: inherit; text-decoration-color: var(--orange); text-underline-offset: 3px; }
+@media (min-width: 64rem) {
+  .section-layout.no-index.has-side { grid-template-columns: minmax(0, 1fr) 18rem; }
+  .section-layout.has-side .prose { max-width: 72ch; }
+  .side-card .sticky { position: sticky; top: calc(var(--header-h) + 1.5rem); }
+}
+@media (max-width: 63.99rem) { .side-card { display: none; } }

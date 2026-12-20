@@ -1,0 +1,26 @@
+---
+// For pages whose original sidebar held only the 25-year emblem and the contact details.
+import { site, imgHtml } from '../lib/content';
+const b = site.brand;
+const emblem = (await imgHtml(b.emblemLight, { sizes: '6rem', trim: true, cls: 'tb-emblem-light' })) + (await imgHtml(b.emblemDark, { sizes: '6rem', trim: true, cls: 'tb-emblem-dark' }));
+const tel = (s: string) => 'tel:+' + s.replace(/[^0-9]/g, '');
+---
+<aside class="side-card" aria-label={site.contactDetails.map((c) => c.heading).join(', ')}>
+  <div class="sticky">
+    <div class="side-emblem"><Fragment set:html={emblem} /></div>
+    <dl>
+      {site.contactDetails.map((c) => (
+        <div class="row">
+          <dt>{c.heading}</dt>
+          <dd>
+            {/tele/i.test(c.heading)
+              ? c.lines.map((l) => <span><a class="tel" href={tel(l)}>{l}</a></span>)
+              : /mail/i.test(c.heading)
+                ? c.lines.map((l) => <span><a href={`mailto:${l}`}>{l}</a></span>)
+                : c.lines.map((l) => <span>{l}</span>)}
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</aside>
