@@ -3,10 +3,10 @@
 A redesign of [transtechprojects.com](https://www.transtechprojects.com/) for Trans Tech Projects Pvt. Ltd. Every page, link, image
 and word of the current site is kept; the presentation, navigation and engineering behind it are new.
 
-**Preview:** https://transtech-preview.github.io/ (marked `noindex`, with a banner pointing to the official site)
+**Preview:** https://transtech-projects.github.io/ (marked `noindex`, with a banner pointing to the official site)
 
 Code: [sahiljoshi515/transtech-website-renew](https://github.com/sahiljoshi515/transtech-website-renew). The preview is published from the mirror
-[transtech-preview/transtech-preview.github.io](https://github.com/transtech-preview/transtech-preview.github.io); the workflow
+[TransTech-Projects/transtech-projects.github.io](https://github.com/TransTech-Projects/transtech-projects.github.io); the workflow
 builds and tests in both and deploys only from the mirror.
 
 ![Home page, light theme](docs/home.png)
