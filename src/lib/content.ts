@@ -115,17 +115,25 @@ export async function largeUrl(id: string, max = 2048): Promise<string> {
 export async function renderBody(html: string): Promise<string> {
   const ids = [...html.matchAll(/<ttpl-media id="([0-9a-f]{12})"><\/ttpl-media>/g)].map((m) => m[1]);
   const rendered = new Map<string, string>();
+  let first = true;
   for (const id of new Set(ids)) {
     const { entry } = mediaSrc(id);
-    const img = await imgHtml(id, { sizes: `(min-width: 72rem) min(${Math.min(entry.width, 760)}px, 44rem), 92vw` });
+    const img = await imgHtml(id, { sizes: `(min-width: 72rem) min(${Math.min(entry.width, 760)}px, 44rem), 92vw`, loading: first ? 'eager' : 'lazy' });
+    first = false;
     // Large drawings and infographics open full size in the lightbox.
-    const body = entry.width > 1200 ? `<a href="${await largeUrl(id, 3000)}" data-lightbox="inline-${id}" data-caption="${escAttr(altFor(id))}">${img}</a>` : img;
+    const body = entry.width > 1200 ? `<a href="${await largeUrl(id, 3000)}" data-lightbox="inline-${id}" data-caption="${escAttr(altFor(id))}" aria-haspopup="dialog">${img}</a>` : img;
     rendered.set(id, `<figure class="inline-figure" style="--w:${entry.width}px">${body}</figure>`);
   }
   // Links that wrap a single image keep the image as a plain <img> (a <figure> may not sit inside <a> in phrasing contexts)
   let out = html.replace(/<a ([^>]+)><ttpl-media id="([0-9a-f]{12})"><\/ttpl-media><\/a>/g, (_m, attrs, id) =>
     `<a ${attrs} class="image-link">${rendered.get(id)!.replace(/^<figure[^>]*>|<\/figure>$/g, '')}</a>`);
   out = out.replace(/<ttpl-media id="([0-9a-f]{12})"><\/ttpl-media>/g, (_m, id) => rendered.get(id)!);
+  // Links that open a new tab say so to screen readers
+  // (via aria-label, so the visible text stays exactly the original)
+  out = out.replace(/<a ([^>]*target="_blank"[^>]*)>([\s\S]*?)<\/a>/g, (_m, attrs: string, inner: string) => {
+    const name = inner.replace(/<[^>]+>/g, '').trim() || (inner.match(/alt="([^"]*)"/)?.[1] ?? '');
+    return `<a ${attrs} aria-label="${name} (opens in a new tab)">${inner}</a>`;
+  });
   // Internal links from the original content get the deployment base (generated asset URLs already have it)
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   out = out.replace(/href="(\/[^"]*)"/g, (m, h: string) => (base && (h === base || h.startsWith(base + '/')) ? m : `href="${url(h)}"`));

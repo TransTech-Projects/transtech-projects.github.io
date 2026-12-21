@@ -22,20 +22,23 @@ const tel = (s: string) => 'tel:+' + s.replace(/[^0-9]/g, '');
       data-msg-error={`The message could not be sent. Please email ${email}.`}
       data-msg-mailto={`Your email app should open with the message ready to send to ${email}.`}>
       <p class="intro">{c.intro}</p>
+      <p class="form-note" id="form-note">All fields are required.</p>
       <div class="fields">
         {c.fields.map((f) => (
           <div class:list={['field', { half: HALF.has(f.name) }]}>
             <label for={`f-${f.name}`}>{f.placeholder}</label>
             {f.tag === 'textarea'
-              ? <textarea id={`f-${f.name}`} name={f.name} rows={f.name === 'comment' ? 5 : 3} required autocomplete={AUTO[f.name]}></textarea>
-              : <input id={`f-${f.name}`} name={f.name} type={f.name === 'phoneNo' ? 'tel' : (f.type ?? 'text')} required autocomplete={AUTO[f.name]} />}
+              ? <textarea id={`f-${f.name}`} name={f.name} rows={f.name === 'comment' ? 5 : 3} required autocomplete={AUTO[f.name]} aria-describedby="form-note" maxlength={IS_PREVIEW ? (f.name === 'comment' ? 1200 : 300) : undefined}></textarea>
+              : <input id={`f-${f.name}`} name={f.name} type={f.name === 'phoneNo' ? 'tel' : (f.type ?? 'text')} required autocomplete={AUTO[f.name]} aria-describedby="form-note" />}
+            <p class="field-error" id={`e-${f.name}`} hidden>Required</p>
           </div>
         ))}
       </div>
       <div class="form-actions">
         <button class="btn btn--primary" type="submit">{c.submit}<Icon name="arrow" /></button>
       </div>
-      <p class="form-status" role="status" aria-live="polite" hidden data-status></p>
+      <p class="form-alert" role="alert" data-alert></p>
+      <p class="form-status" role="status" data-status></p>
     </form>
   </div>
   <aside class="contact-card" aria-labelledby="company">
@@ -61,28 +64,48 @@ const tel = (s: string) => 'tel:+' + s.replace(/[^0-9]/g, '');
   const form = document.querySelector<HTMLFormElement>('form[data-contact]');
   if (form) {
     const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const alertBox = form.querySelector<HTMLElement>('[data-alert]')!;
     const button = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
     const d = form.dataset;
+    // Both live regions are always in the page; text is set after a tick so screen readers announce it.
     const show = (msg: string, error: boolean) => {
-      status.textContent = msg;
-      status.classList.toggle('is-error', error);
-      status.setAttribute('role', error ? 'alert' : 'status');
-      status.hidden = false;
+      (error ? status : alertBox).textContent = '';
+      const target = error ? alertBox : status;
+      target.textContent = '';
+      window.setTimeout(() => { target.textContent = msg; }, 50);
     };
-    form.addEventListener('input', (e) => (e.target as HTMLElement).removeAttribute('aria-invalid'));
+    const labelOf = (f: Element) => form.querySelector(`label[for="${f.id}"]`)?.textContent?.trim() ?? '';
+    const mark = (f: HTMLInputElement | HTMLTextAreaElement, bad: boolean, text = 'Required') => {
+      const err = form.querySelector<HTMLElement>(`#e-${f.name}`)!;
+      f.setAttribute('aria-invalid', String(bad));
+      err.hidden = !bad;
+      err.textContent = text;
+      f.setAttribute('aria-describedby', bad ? `e-${f.name} form-note` : 'form-note');
+    };
+    form.addEventListener('input', (e) => {
+      const f = e.target as HTMLInputElement;
+      if (f.getAttribute('aria-invalid') === 'true' && f.value.trim()) mark(f, false);
+    });
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
       const fields = [...form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>('[required]')];
       let first: HTMLElement | null = null;
       let emailBad = false;
+      const missing: string[] = [];
       for (const f of fields) {
         const empty = !f.value.trim();
         const badEmail = !empty && f.type === 'email' && !(f as HTMLInputElement).validity.valid;
         emailBad ||= badEmail;
-        f.setAttribute('aria-invalid', String(empty || badEmail));
+        mark(f, empty || badEmail, badEmail ? d.msgEmail : 'Required');
+        if (empty) missing.push(labelOf(f));
         if ((empty || badEmail) && !first) first = f;
       }
-      if (first) { show(emailBad && fields.every((f) => f.value.trim()) ? d.msgEmail! : d.msgRequired!, true); first.focus(); return; }
+      if (first) {
+        show(missing.length ? `${d.msgRequired}. Missing: ${missing.join(', ')}.` : d.msgEmail!, true);
+        first.focus();
+        return;
+      }
+      alertBox.textContent = '';
       const v = (n: string) => (form.elements.namedItem(n) as HTMLInputElement).value.trim();
       const payload = { Email: v('emailAddress'), Name: v('name'), Company: v('companyName'), Phone: v('phoneNo'), Fax: '',
         Address: v('address'), City: v('city'), Pin: v('pincode'), State: v('state'), Country: v('country'), Comment: v('comment') };

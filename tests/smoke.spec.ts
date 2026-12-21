@@ -40,3 +40,19 @@ test('preview is marked noindex and links to the official site @all', async ({ p
   await expect(page.locator('meta[name=robots]')).toHaveAttribute('content', /noindex/);
   await expect(page.locator('.preview-bar a')).toHaveAttribute('href', 'https://www.transtechprojects.com/');
 });
+
+test('every route fits a 320px screen without sideways scrolling (light and dark)', async ({ page }) => {
+  test.setTimeout(240_000);
+  const bad: string[] = [];
+  for (const theme of ['light', 'dark'] as const) {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.setViewportSize({ width: 320, height: 640 });
+    for (const route of ROUTES) {
+      await page.goto(pageUrl(route));
+      await page.evaluate(() => document.getAnimations().forEach((a) => a.finish()));
+      const o = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      if (o > 0) bad.push(`${theme} ${route}: +${o}px`);
+    }
+  }
+  expect(bad).toEqual([]);
+});

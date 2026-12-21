@@ -7,8 +7,6 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: pages
@@ -17,12 +15,16 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     outputs:
       base_url: ${{ steps.pages.outputs.base_url }}
     steps:
       - uses: actions/checkout@v7
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -32,10 +34,11 @@ jobs:
       - run: npm ci
       - name: Build (preview mode)
         env:
-          SITE_URL: ${{ steps.pages.outputs.origin }}
+          SITE_ORIGIN: ${{ steps.pages.outputs.origin }}
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
           PUBLIC_SITE_MODE: preview
-        run: npm run build
+        # HTTPS is enforced on the Pages site; never emit http:// absolute URLs (og:url)
+        run: SITE_URL="${SITE_ORIGIN/http:/https:}" npm run build
       - name: Links, routes and secret scan
         env:
           BASE_PATH: ${{ steps.pages.outputs.base_path }}
@@ -51,6 +54,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -73,6 +78,9 @@ jobs:
   deploy:
     needs: [build, test]
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -85,6 +93,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 24

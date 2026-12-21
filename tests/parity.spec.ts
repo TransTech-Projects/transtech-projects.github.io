@@ -5,8 +5,11 @@ import { ROUTES, expected, pageUrl, L, N, count, normOld, normNew, scrollThrough
 
 const BANNER_ICON_ROUTE = '/'; // the six banner shortcut icons are shown in the home hero (and mega menu)
 const ALLOWED_NEW = [
-  /^Designpreviewofthe/, /^Visittheofficialsite/, /^Skiptocontent$/, /^\d+\/\d+$/,
+  /^Designpreviewofthe/, /^Visittheofficialsite/, /^Skiptocontent$/, /^\d+\/\d+$/, /^Menu$/, /^Allfieldsarerequired\.$/, /^Required$/,
 ];
+// Deliberate design decision (reported to the client): the original's six navy dark-mode service-icon tiles are not
+// shown, because they disappear on the blueprint background; the orange icons are used in both themes.
+const DARK_ICON_VARIANTS = new Set(['98c46a0b8f5b', 'e69a9cc9231c', 'e0b5b724e9a3', '28f8afe67dc6', 'b33e807969f9', '0c59a81fe98f']);
 
 for (const route of ROUTES) {
   test(`parity ${route}`, async ({ page }) => {
@@ -86,7 +89,7 @@ for (const route of ROUTES) {
       for (const i of exp.images[theme]) {
         if (i.region === 'content' && theme === 'light' && !mainMedia.has(i.id)) imgProblems.push(`content image ${expected.images[i.id].file} not in <main>`);
         if ((i.region === 'nav' || i.region === 'sidebar') && !allMedia.has(i.id)) imgProblems.push(`${theme} ${i.region} image ${expected.images[i.id].file} missing`);
-        if (i.region === 'banner' && route === BANNER_ICON_ROUTE && !allMedia.has(i.id)) imgProblems.push(`${theme} banner image ${expected.images[i.id].file} missing`);
+        if (i.region === 'banner' && route === BANNER_ICON_ROUTE && !DARK_ICON_VARIANTS.has(i.id) && !allMedia.has(i.id)) imgProblems.push(`${theme} banner image ${expected.images[i.id].file} missing`);
       }
     }
     expect(imgProblems, 'image parity').toEqual([]);

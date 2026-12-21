@@ -46,7 +46,7 @@ const year = 2026;
         <h2 class="tb-label">{MENUS['/about'][0].heading}</h2>
         <ul>
           {MENUS['/about'][0].links.map((l) => <li><a href={url(l.href)}>{l.label}</a></li>)}
-          {extra.map((l) => <li><a href={url(l.href)}><span class="case-sentence">{l.label}</span></a></li>)}
+          {extra.map((l) => <li><a href={url(l.href)} aria-label={l.label.charAt(0) + l.label.slice(1).toLowerCase()}><span class="case-sentence">{l.label}</span></a></li>)}
         </ul>
       </div>
       <div>

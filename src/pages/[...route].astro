@@ -6,7 +6,7 @@ import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Home from '../components/Home.astro';
 import SideCard from '../components/SideCard.astro';
-import { pages, url, imgHtml, largeUrl, renderBody, groupBlocks, testimonials, altFor, type Page } from '../lib/content';
+import { pages, site, url, imgHtml, largeUrl, renderBody, groupBlocks, testimonials, altFor, type Page } from '../lib/content';
 import { pageTitle, crumbsFor, description, documentTitle, timeline, tables } from '../lib/page';
 import { PROFILE_PARENT } from '../lib/nav';
 
@@ -30,18 +30,36 @@ if (!isHome && !isContact && !isTestimonial && !isShowcase) {
   if (isProfile || page.route === '/success/engineeringfirm') html = groupBlocks(html);
   body = html;
 }
+// Long experience-profile pages get a jump list made of their own group headings.
+const toc: { id: string; label: string }[] = [];
+if (isProfile) {
+  let n = 0;
+  body = body.replace(/<section class="block"><h2>([\s\S]*?)<\/h2>/g, (_m, h: string) => {
+    const id = `group-${++n}`;
+    toc.push({ id, label: h.replace(/<[^>]+>/g, '') });
+    return `<section class="block" id="${id}"><h2>${h}</h2>`;
+  });
+}
 
-const figures = await Promise.all(page.aside.map(async ({ id }) => ({
-  id, html: await imgHtml(id, { sizes: '(min-width: 64rem) 20rem, (min-width: 40rem) 45vw, 92vw' }), large: await largeUrl(id), caption: altFor(id),
+const figures = await Promise.all(page.aside.map(async ({ id }, i) => ({
+  id, html: await imgHtml(id, { sizes: '(min-width: 64rem) 20rem, (min-width: 40rem) 45vw, 92vw', loading: i === 0 ? 'eager' : 'lazy' }), large: await largeUrl(id), caption: altFor(id),
 })));
-const gallery = await Promise.all(page.gallery.map(async (g) => ({
-  ...g, html: await imgHtml(g.id, { sizes: '(min-width: 64rem) 16rem, (min-width: 40rem) 30vw, 92vw', alt: '' }), large: await largeUrl(g.id),
+const gallery = await Promise.all(page.gallery.map(async (g, i) => ({
+  ...g, html: await imgHtml(g.id, { sizes: '(min-width: 64rem) 16rem, (min-width: 40rem) 30vw, 92vw', alt: '', loading: i < 3 ? 'eager' : 'lazy' }), large: await largeUrl(g.id),
 })));
 const quotes = isTestimonial ? testimonials(page.html) : [];
-const sideCard = !page.sidebar?.links.length && !!page.sidebar && figures.length === 0;
+// The original sidebar's contact block, shown beside text-only pages (not beside the wide experience-profile grids).
+const sideCard = !!page.sidebar && figures.length === 0 && !isProfile && !isShowcase;
+// Footer title block: the original page's banner title, verbatim (unless it was the generic tagline), then the page title.
+const tagline = site.strings.tagline.join(' ');
+const sheetTitle: string[] = [];
+if (page.banner && page.banner !== tagline) sheetTitle.push(page.banner);
+const low = (x: string) => x.toLowerCase();
+if (!sheetTitle.length || (!low(title).includes(low(page.banner)) && !low(page.banner).includes(low(title)))) sheetTitle.push(title);
+if (sub) sheetTitle.push(sub);
 const ogImage = page.aside[0]?.id ?? page.gallery[0]?.id ?? page.inlineImages[0];
 ---
-<Base title={documentTitle(page)} description={description(page)} route={page.route} sheetTitle={isHome ? undefined : sub ? [title, sub] : [title]} ogImage={ogImage}>
+<Base title={documentTitle(page)} description={description(page)} route={page.route} sheetTitle={isHome ? undefined : sheetTitle} ogImage={ogImage}>
   {isHome ? (
     <Home page={page} />
   ) : (
@@ -67,7 +85,7 @@ const ogImage = page.aside[0]?.id ?? page.gallery[0]?.id ?? page.inlineImages[0]
           <ul class="gallery">
             {gallery.map((g) => (
               <li>
-                <a href={g.large} data-lightbox="gallery" data-caption={g.caption}>
+                <a href={g.large} data-lightbox="gallery" data-caption={g.caption} aria-haspopup="dialog">
                   <span class="frame"><Fragment set:html={g.html} /></span>
                   <span class="cap">{g.caption}</span>
                 </a>
@@ -79,12 +97,19 @@ const ogImage = page.aside[0]?.id ?? page.gallery[0]?.id ?? page.inlineImages[0]
       {body && (
         <div class:list={['wrap section-layout', { 'no-index': !page.sidebar?.links.length, 'has-figures': figures.length > 0, 'has-side': sideCard }]}>
           {page.sidebar?.links.length ? <SectionIndex heading={page.sidebar.heading} links={page.sidebar.links} route={page.route} profile={page.sidebar.profile} /> : null}
-          <article class:list={['prose', { grouped: isProfile || page.route === '/success/engineeringfirm', cols: isProfile }]} set:html={body} />
+          <div class="content-col">
+            {toc.length > 1 && (
+              <nav class="toc" aria-label={title}>
+                <ul>{toc.map((t) => <li><a href={`#${t.id}`} set:html={t.label} /></li>)}</ul>
+              </nav>
+            )}
+            <article class:list={['prose', { grouped: isProfile || page.route === '/success/engineeringfirm', cols: isProfile }]} set:html={body} />
+          </div>
           {figures.length > 0 && (
             <aside class="figures" aria-label="Images">
               {figures.map((f) => (
                 <figure class="fig">
-                  <a href={f.large} data-lightbox="figures" data-caption={f.caption}><Fragment set:html={f.html} /></a>
+                  <a href={f.large} data-lightbox="figures" data-caption={f.caption} aria-haspopup="dialog"><Fragment set:html={f.html} /></a>
                 </figure>
               ))}
             </aside>

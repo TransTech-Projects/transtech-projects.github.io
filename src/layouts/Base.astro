@@ -1,6 +1,5 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
-import '@fontsource-variable/archivo/wdth-italic.css';
 import '../styles/global.css';
 import fontLatin from '@fontsource-variable/archivo/files/archivo-latin-wdth-normal.woff2?url';
 import Header from '../components/Header.astro';
@@ -32,7 +31,7 @@ const org = {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {IS_PREVIEW ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={OFFICIAL + (route === '/' ? '/' : route)} />}
+    {IS_PREVIEW ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={OFFICIAL + (route === '/' ? '/' : route + '/')} />}
     <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f6f8f9" media="(prefers-color-scheme: light)" />
     <meta name="theme-color" content="#0c1834" media="(prefers-color-scheme: dark)" />
@@ -64,12 +63,12 @@ const org = {
     <div class="page">
       <a class="skip" href="#main">Skip to content</a>
       {IS_PREVIEW && (
-        <div class="preview-bar" role="note">
+        <section class="preview-bar" aria-label="Preview notice">
           <div class="wrap">
             <span>Design preview of the new Trans Tech Projects website.</span>
             <a href={OFFICIAL + '/'}>Visit the official site at www.transtechprojects.com</a>
           </div>
-        </div>
+        </section>
       )}
       <Header route={route} />
       <main id="main" tabindex="-1">

@@ -8,7 +8,7 @@ import Icon from './Icon.astro';
   </div>
   <div class="lb-stage" data-lb-stage>
     <button class="lb-btn lb-prev" type="button" data-lb-prev><span class="visually-hidden">Previous image</span><Icon name="prev" /></button>
-    <img data-lb-img alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="1" height="1" />
+    <img data-lb-img data-empty alt="" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" />
     <button class="lb-btn lb-next" type="button" data-lb-next><span class="visually-hidden">Next image</span><Icon name="next" /></button>
   </div>
   <p class="lb-cap" data-lb-cap aria-live="polite"></p>
@@ -27,6 +27,7 @@ import Icon from './Icon.astro';
     const a = group[idx];
     img.src = a.href;
     img.alt = a.dataset.caption || '';
+    img.removeAttribute('data-empty');
     cap.textContent = a.dataset.caption || '';
     count.textContent = `${idx + 1} / ${group.length}`;
     for (const j of [idx - 1, idx + 1]) { const n = group[(j + group.length) % group.length]; if (n) new Image().src = n.href; }
@@ -57,5 +58,5 @@ import Icon from './Icon.astro';
     if (group.length > 1 && Math.abs(dx) > 50 && e.pointerType !== 'mouse') show(idx + (dx < 0 ? 1 : -1));
   });
   const blank = img.src;
-  dlg.addEventListener('close', () => { img.src = blank; opener?.focus(); });
+  dlg.addEventListener('close', () => { img.src = blank; img.alt = ''; img.setAttribute('data-empty', ''); opener?.focus(); });
 </script>

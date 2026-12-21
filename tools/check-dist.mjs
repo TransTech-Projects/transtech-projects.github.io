@@ -60,22 +60,25 @@ for (const file of htmlFiles) {
 
 // 3. secrets
 const SECRET = [
-  /sendmailvasp\.azurewebsites\.net\/api\/SendMailForTTPL\?code=[A-Za-z0-9_\-%=]{20,}/,
-  /\bcode\s*[:=]\s*["']?[A-Za-z0-9_\-]{40,}={0,2}/,
+  /azurewebsites\.net\/api\/[A-Za-z0-9_]+\?code=[A-Za-z0-9_\-%=+\/]{20,}/,
+  /\bcode\s*[:=]\s*["']?[A-Za-z0-9_\-+\/]{40,}={0,2}/,
+  /-----BEGIN [A-Z ]*PRIVATE KEY-----/,
+  /\bgh[pousr]_[A-Za-z0-9]{30,}/,
 ];
-const tracked = (() => {
-  try { return execFileSync('git', ['ls-files', '-co', '--exclude-standard'], { cwd: ROOT }).toString().split('\n').filter(Boolean); } catch { return []; }
-})();
+const inRepo = fs.existsSync(path.join(ROOT, '.git'));
+const git = (args) => execFileSync('git', args, { cwd: ROOT, maxBuffer: 1 << 30 }).toString();
+// In a git checkout the scan must be able to list files and read history; failing silently would hide secrets.
+const tracked = inRepo ? git(['ls-files', '-co', '--exclude-standard']).split('\n').filter(Boolean) : [];
 for (const f of [...tracked.map((t) => path.join(ROOT, t)), ...walk(DIST)]) {
   if (/\.(tar|zip)$/i.test(f)) { fails.push('archive in repo/dist: ' + path.relative(ROOT, f)); continue; }
   if (!/\.(html|js|mjs|ts|astro|css|json|md|txt|yml|yaml)$/i.test(f) || !fs.existsSync(f)) continue;
   const s = fs.readFileSync(f, 'utf8');
   for (const re of SECRET) if (re.test(s)) fails.push('possible secret in ' + path.relative(ROOT, f));
 }
-try {
-  const log = execFileSync('git', ['log', '-p', '--all'], { cwd: ROOT, maxBuffer: 1 << 30 }).toString();
+if (inRepo && git(['rev-list', '--all', '--count']).trim() !== '0') {
+  const log = git(['log', '-p', '--all']);
   for (const re of SECRET) if (re.test(log)) fails.push('possible secret in git history');
-} catch { /* no commits yet */ }
+}
 
 console.log(`check-dist: ${htmlFiles.length} pages, ${checked} internal URLs checked, base "${BASE || '/'}"`);
 for (const w of [...new Set(warns)]) console.log('warn: ' + w);

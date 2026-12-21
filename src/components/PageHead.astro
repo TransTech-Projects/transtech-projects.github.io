@@ -12,7 +12,7 @@ const { crumbs, title, sub, showcase } = Astro.props as { crumbs: Crumb[]; title
           <li>
             {i === crumbs.length - 1
               ? <span aria-current="page"><span class={c.sentence ? 'case-sentence' : undefined}>{c.label}</span></span>
-              : c.href ? <a href={url(c.href)}><span class={c.sentence ? 'case-sentence' : undefined}>{c.label}</span></a> : <span class={c.sentence ? 'case-sentence' : undefined}>{c.label}</span>}
+              : c.href ? <a href={url(c.href)} aria-label={c.sentence ? c.label.charAt(0) + c.label.slice(1).toLowerCase() : undefined}><span class={c.sentence ? 'case-sentence' : undefined}>{c.label}</span></a> : <span class={c.sentence ? 'case-sentence' : undefined}>{c.label}</span>}
           </li>
         ))}
       </ol>

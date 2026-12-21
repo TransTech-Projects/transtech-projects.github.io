@@ -9,14 +9,14 @@ const home = page.home!;
 
 // hero
 const heroMain = await imgHtml(idByFile('process-skid.jpg'), { sizes: '(min-width: 64rem) 40vw, 90vw', priority: true, cls: 'main' });
-const heroUnder = await imgHtml(idByFile('tt-de-03.jpg'), { sizes: '(min-width: 64rem) 45vw, 100vw', alt: '', cls: 'underlay', maxWidth: 1600 });
-const tbLogo = (await imgHtml(b.logoLight, { sizes: '12rem', trim: true, cls: 'logo logo--light', alt: 'Trans Tech Projects Pvt. Ltd., an ISO 9001:2015 company' }))
+const heroUnder = await imgHtml(idByFile('tt-de-03.jpg'), { sizes: '(min-width: 64rem) 45vw, 100vw', alt: '', cls: 'underlay', maxWidth: 1600, loading: 'eager' });
+const tbLogo = (await imgHtml(b.logoLight, { sizes: '12rem', trim: true, loading: 'eager', cls: 'logo logo--light', alt: 'Trans Tech Projects Pvt. Ltd., an ISO 9001:2015 company' }))
   + (await imgHtml(b.logoBanner, { sizes: '12rem', trim: true, cls: 'logo logo--dark', alt: 'Trans Tech Projects Pvt. Ltd., an ISO 9001:2015 company' }));
 const tbEmblem = (await imgHtml(b.emblemLight, { sizes: '6rem', trim: true, cls: 'tb-emblem-light' })) + (await imgHtml(b.emblemDark, { sizes: '6rem', trim: true, cls: 'tb-emblem-dark' }));
 const tbIgnition = await imgHtml(b.ignition, { sizes: '5.5rem' });
 const services = await Promise.all(site.shortcuts.map(async (s) => ({
   ...s,
-  icons: (await imgHtml(s.icon, { sizes: '2.6rem', alt: '', cls: 'ico-light' })) + (await imgHtml(s.iconDark, { sizes: '2.6rem', alt: '', cls: 'ico-dark' })),
+  icons: await imgHtml(s.icon, { sizes: '2.6rem', alt: '' }),
 })));
 
 // welcome
@@ -25,7 +25,7 @@ const celebrateEmblem = (await imgHtml(b.emblemLight, { sizes: '7.5rem', trim: t
 
 // success stories: each card shows a drawing or model from the matching discipline
 const STORY_IMAGE: Record<string, string> = {
-  '/success': 'p1.jpg',
+  '/success': 'p7.jpg',
   '/success/modularskid': 'p26.jpg',
   '/success/engineeringfirm': 'p29.jpg',
   '/success/manufacturingplant': 'tt-de-04.png',
@@ -40,9 +40,12 @@ const stories = await Promise.all(site.homeSidebar.links.map(async (l) => ({
 const showcase = site.sections.showcase;
 const film = await Promise.all(showcase.links.map(async (l) => {
   const g = pageByRoute.get(l.href)!.gallery[0];
-  return { ...l, img: await imgHtml(g.id, { sizes: '22rem', alt: '' }) };
+  return { ...l, img: await imgHtml(g.id, { sizes: '(min-width: 60rem) 24rem, 80vw', alt: '' }) };
 }));
 
+const contact = site.nav.find((n) => n.href === '/contact')!;
+// keep the company name on one line in the welcome heading (text unchanged)
+const welcomeHeading = page.heading!.replace('Trans Tech', '<span class="nowrap">Trans Tech</span>');
 const quotes = testimonials(pageByRoute.get('/testimonial')!.html).slice(0, 3);
 const testimonialsLink = site.homeSidebar.links.find((l) => l.href === '/testimonial')!;
 const quotesHeading = pageByRoute.get('/testimonial')!.heading!;
@@ -58,7 +61,13 @@ const quotesHeading = pageByRoute.get('/testimonial')!.heading!;
       <div class="sheet-inner">
         <div class="hero-grid">
           <div class="hero-copy">
-            <h1 class="hero-title"><span>{site.strings.tagline[0]}</span> <span>{site.strings.tagline[1]}</span> <span>{site.strings.tagline[2]}</span></h1>
+            <div class="hero-head">
+              <h1 class="hero-title"><span>{site.strings.tagline[0]}</span> <span>{site.strings.tagline[1]}</span> <span>{site.strings.tagline[2]}</span></h1>
+              <p class="hero-actions">
+                <a class="btn btn--primary" href={url('/showcase')} aria-label="Showcase"><span class="case-sentence">{site.strings.showcase}</span><Icon name="arrow" /></a>
+                <a class="btn btn--ghost" href={url(contact.href)} aria-label="Contact us"><span class="case-sentence">{contact.label}</span></a>
+              </p>
+            </div>
             <ul class="hero-services">
               {services.map((s) => (
                 <li><a href={url(s.href)}><Fragment set:html={s.icons} /><span>{s.label}</span></a></li>
@@ -83,7 +92,7 @@ const quotesHeading = pageByRoute.get('/testimonial')!.heading!;
 <section class="band" aria-labelledby="welcome">
   <div class="wrap welcome">
     <div>
-      <h2 id="welcome">{page.heading}</h2>
+      <h2 id="welcome" set:html={welcomeHeading} />
       <p class="lead">{home.paragraphs[0]}</p>
       {home.paragraphs.slice(1).map((p) => <p>{p}</p>)}
       {page.showcase && <p class="btn-row"><a class="btn btn--primary" href={url(page.showcase.href)}><span class="case-sentence">{page.showcase.label}</span><Icon name="arrow" /></a></p>}
@@ -100,7 +109,7 @@ const quotesHeading = pageByRoute.get('/testimonial')!.heading!;
 
 <section class="band" aria-labelledby="stories">
   <div class="wrap">
-    <div class="band-head"><h2 class="band-title" id="stories">{site.homeSidebar.heading}</h2></div>
+    <div class="band-head"><h2 class="band-title" id="stories"><span class="case-sentence">{site.homeSidebar.heading}</span></h2></div>
     <ul class="story-grid">
       {stories.map((s) => (
         <li>

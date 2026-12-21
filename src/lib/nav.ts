@@ -1,6 +1,6 @@
 import { site, pageByRoute, type Link } from './content';
 
-export type MenuCol = { heading: string; links: (Link & { icon?: string; iconDark?: string })[] };
+export type MenuCol = { heading: string; profile?: boolean; links: (Link & { icon?: string; iconDark?: string })[] };
 
 const shortcutFor = (href: string) => site.shortcuts.find((s) => s.href === href);
 
@@ -24,11 +24,11 @@ export const MENUS: Record<string, MenuCol[]> = {
   '/about': [{ heading: sec.about.heading, links: sec.about.links }],
   '/services': [
     { heading: sec.services.heading, links: sec.services.links.map((l) => ({ ...l, icon: shortcutFor(l.href)?.icon, iconDark: shortcutFor(l.href)?.iconDark })) },
-    { heading: experienceHeading, links: profileLinks('/services/') },
+    { heading: experienceHeading, profile: true, links: profileLinks('/services/') },
   ],
   '/products': [
     { heading: sec.products.heading, links: sec.products.links },
-    { heading: experienceHeading, links: profileLinks('/products/') },
+    { heading: experienceHeading, profile: true, links: profileLinks('/products/') },
   ],
   '/customers': [
     { heading: sec.customers.heading, links: sec.customers.links },

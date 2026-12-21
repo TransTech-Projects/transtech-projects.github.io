@@ -21,6 +21,7 @@ export function crumbsFor(p: Page): Crumb[] {
   const { title } = pageTitle(p);
   if (p.route === '/testimonial') {
     const t = site.homeSidebar.links.find((l) => l.href === '/testimonial')!;
+    crumbs.push({ label: navLabel('/customers')!, href: '/customers', sentence: true }); // matches the menu it lives in
     crumbs.push({ label: t.label });
     return crumbs;
   }
@@ -50,11 +51,14 @@ export function description(p: Page): string {
   return cut.slice(0, cut.lastIndexOf(' ')) + '…';
 }
 
+const sentence = (s: string) => (s === s.toUpperCase() ? s.charAt(0) + s.slice(1).toLowerCase() : s);
 export function documentTitle(p: Page): string {
   if (p.route === '/') return 'Trans Tech Projects Pvt. Ltd. | Automation, Engineering, Drafting';
   const { title, sub } = pageTitle(p);
-  const t = title === title.toUpperCase() ? title.charAt(0) + title.slice(1).toLowerCase() : title;
-  return `${t}${sub ? ' – ' + sub : ''} | Trans Tech Projects Pvt. Ltd.`;
+  // Pages that share a heading (e.g. "Scrubbing System" under Products, Showcase and Success stories) get their section added.
+  const clash = [...pageByRoute.values()].some((o) => o.route !== p.route && pageTitle(o).title === title && pageTitle(o).sub === sub);
+  const section = clash && p.sidebar?.heading && !/^(products|services)$/.test(p.section) ? sentence(p.sidebar.heading) : '';
+  return [sentence(title), sub, section].filter(Boolean).join(' – ') + ' | Trans Tech Projects Pvt. Ltd.';
 }
 
 export const idByFile = (file: string) => {
