@@ -1,7 +1,7 @@
 // Full-page screenshots of the local build. Usage: node tools/dev/shoot.mjs <outdir> <width> <theme> <route...>
 import { chromium } from '@playwright/test';
 const [,, out, width, theme, ...routes] = process.argv;
-const base = process.env.BASE_URL || 'http://localhost:4321/transtech-website';
+const base = process.env.BASE_URL || 'http://localhost:4321';
 const browser = await chromium.launch({ channel: 'chrome' });
 const ctx = await browser.newContext({ viewport: { width: +width, height: 900 }, colorScheme: theme, deviceScaleFactor: 1, reducedMotion: 'reduce' });
 const page = await ctx.newPage();

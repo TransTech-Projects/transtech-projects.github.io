@@ -9,7 +9,7 @@ import * as cheerio from 'cheerio';
 const CAP = path.resolve(process.argv[2] || process.env.CAPTURE_DIR || '../ttpl-capture/extracted');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
-const BASE = (process.env.BASE_PATH ?? '/transtech-website').replace(/\/$/, '');
+const BASE = (process.env.BASE_PATH ?? '').replace(/\/$/, '');
 const expected = JSON.parse(fs.readFileSync(path.join(ROOT, 'tests/fixtures/original/expected.json'), 'utf8'));
 const media = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/content/media.json'), 'utf8'));
 const walk = (d) => fs.readdirSync(d, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]));

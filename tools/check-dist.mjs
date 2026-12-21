@@ -10,7 +10,7 @@ import * as cheerio from 'cheerio';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
-const BASE = (process.env.BASE_PATH ?? '/transtech-website').replace(/\/$/, '');
+const BASE = (process.env.BASE_PATH ?? '').replace(/\/$/, '');
 const ROUTES = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/lib/routes.json')));
 // Links that are broken on the live site too; kept unchanged on purpose and reported, not failed.
 const KNOWN_MISSING = new Set(['/TTPLISOCERTUPTO17-JUL-2020.pdf']);

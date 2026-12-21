@@ -30,6 +30,7 @@ jobs:
           node-version: 24
           cache: npm
       - id: pages
+        if: github.repository == 'transtech-preview/transtech-preview.github.io'
         uses: actions/configure-pages@v6
       - run: npm ci
       - name: Build (preview mode)
@@ -45,7 +46,8 @@ jobs:
         run: npm run check:dist
       - name: HTML validation
         run: npm run validate:html
-      - uses: actions/upload-pages-artifact@v5
+      - if: github.repository == 'transtech-preview/transtech-preview.github.io'
+        uses: actions/upload-pages-artifact@v5
         with:
           path: dist
 
@@ -76,6 +78,8 @@ jobs:
           retention-days: 7
 
   deploy:
+    # The preview is published only from the organization's site repository (never under a personal Pages domain).
+    if: github.repository == 'transtech-preview/transtech-preview.github.io'
     needs: [build, test]
     runs-on: ubuntu-latest
     permissions:
@@ -89,6 +93,7 @@ jobs:
         uses: actions/deploy-pages@v5
 
   live-check:
+    if: github.repository == 'transtech-preview/transtech-preview.github.io'
     needs: [build, deploy]
     runs-on: ubuntu-latest
     steps:

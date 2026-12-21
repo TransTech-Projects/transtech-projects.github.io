@@ -1,7 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// BASE_URL=https://www.sahiljoshi.org/transtech-website runs the suite against the live preview.
-const BASE = (process.env.BASE_URL || 'http://localhost:4321/transtech-website').replace(/\/$/, '');
+// BASE_URL=https://transtech-preview.github.io runs the suite against the live preview.
+const BASE = (process.env.BASE_URL || 'http://localhost:4321').replace(/\/$/, '');
 
 export default defineConfig({
   testDir: 'tests',

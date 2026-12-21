@@ -2,10 +2,10 @@
 import { defineConfig } from 'astro/config';
 
 // SITE_URL and BASE_PATH come from actions/configure-pages in CI.
-// Preview (GitHub Pages): https://www.sahiljoshi.org + /transtech-website
+// Preview (GitHub Pages, organization site): https://transtech-preview.github.io at the root
 // Production (transtechprojects.com): SITE_URL=https://www.transtechprojects.com BASE_PATH=/
-const site = process.env.SITE_URL || 'https://www.sahiljoshi.org';
-const base = process.env.BASE_PATH ?? '/transtech-website';
+const site = process.env.SITE_URL || 'https://transtech-preview.github.io';
+const base = process.env.BASE_PATH || '/';
 
 export default defineConfig({
   site,

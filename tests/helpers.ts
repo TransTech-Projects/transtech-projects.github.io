@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-export const BASE = (process.env.BASE_URL || 'http://localhost:4321/transtech-website').replace(/\/$/, '');
+export const BASE = (process.env.BASE_URL || 'http://localhost:4321').replace(/\/$/, '');
 export const BASE_PATH = new URL(BASE).pathname.replace(/\/$/, '');
 
 type Unit = string;

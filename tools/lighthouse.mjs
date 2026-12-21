@@ -4,7 +4,7 @@ import lighthouse from 'lighthouse';
 import * as chromeLauncher from 'chrome-launcher';
 import fs from 'node:fs';
 
-const BASE = (process.argv[2] || 'http://localhost:4321/transtech-website').replace(/\/$/, '');
+const BASE = (process.argv[2] || 'http://localhost:4321').replace(/\/$/, '');
 const PAGES = ['/', '/offshore/', '/showcase/', '/careers/', '/contact/', '/services/autoprofile/', '/services/'];
 const MIN = { performance: 0.9, accessibility: 0.95, 'best-practices': 0.95 };
 const chromePath = process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
