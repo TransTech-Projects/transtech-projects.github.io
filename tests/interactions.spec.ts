@@ -192,8 +192,10 @@ test.describe('small phones @mobile', () => {
     const nav = (await page.locator('#mobile-nav').boundingBox())!;
     const vh = page.viewportSize()!.height;
     expect(nav.height).toBeGreaterThan(vh * 0.6);
-    await page.locator('#mobile-nav .m-actions a').scrollIntoViewIfNeeded();
-    await expect(page.locator('#mobile-nav .m-actions a')).toBeInViewport();
+    const last = page.locator('#mobile-nav .m-actions a').last();
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport();
+    await expect(page.locator('#mobile-nav .m-actions a[href^="tel:"]')).toHaveCount(1);
     await btn.click();
     await expect(page.locator('#mobile-nav')).toBeHidden();
   });

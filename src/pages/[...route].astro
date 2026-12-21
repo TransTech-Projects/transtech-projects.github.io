@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import ContactForm from '../components/ContactForm.astro';
 import Home from '../components/Home.astro';
 import SideCard from '../components/SideCard.astro';
+import ContactBand from '../components/ContactBand.astro';
 import { pages, site, url, imgHtml, largeUrl, renderBody, groupBlocks, testimonials, altFor, type Page } from '../lib/content';
 import { pageTitle, crumbsFor, description, documentTitle, timeline, tables } from '../lib/page';
 import { PROFILE_PARENT } from '../lib/nav';
@@ -64,7 +65,7 @@ const ogImage = page.aside[0]?.id ?? page.gallery[0]?.id ?? page.inlineImages[0]
     <Home page={page} />
   ) : (
     <>
-      <PageHead crumbs={crumbs} title={title} sub={sub} showcase={page.showcase} />
+      <PageHead crumbs={crumbs} title={title} sub={sub} showcase={page.showcase} profile={page.sidebar?.profile ?? undefined} />
       {isContact && <ContactForm page={page} />}
       {isTestimonial && (
         <div class:list={['wrap section-layout no-index', { 'has-side': sideCard }]}>
@@ -117,6 +118,7 @@ const ogImage = page.aside[0]?.id ?? page.gallery[0]?.id ?? page.inlineImages[0]
           {sideCard && <SideCard />}
         </div>
       )}
+      {!isContact && <ContactBand />}
     </>
   )}
 </Base>

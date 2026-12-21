@@ -1,0 +1,20 @@
+---
+// End-of-page next step on inner pages: the original contact wording, a tap-to-call number, e-mail and the Contact us page.
+import Icon from './Icon.astro';
+import { site, url, pageByRoute } from '../lib/content';
+const c = pageByRoute.get('/contact')!.contact!;
+const contact = site.nav.find((n) => n.href === '/contact')!;
+const phones = c.items.find((i) => /tele/i.test(i.label))!;
+const mail = c.items.find((i) => /mail/i.test(i.label))!;
+const tel = (s: string) => 'tel:+' + s.replace(/[^0-9]/g, '');
+---
+<section class="contact-band" aria-labelledby="cb-title">
+  <div class="wrap">
+    <h2 id="cb-title">{c.company}</h2>
+    <dl>
+      <div><dt>{phones.label}</dt><dd set:html={phones.lines[0].split(', ').map((n) => `<a class="tel" href="${tel(n)}">${n}</a>`).join(', ')} /></div>
+      <div><dt>{mail.label}</dt><dd><a href={`mailto:${mail.lines[0]}`}>{mail.lines[0]}</a></dd></div>
+    </dl>
+    <p class="cb-action"><a class="btn btn--primary" href={url(contact.href)} aria-label="Contact us"><span class="case-sentence">{contact.label}</span><Icon name="arrow" /></a></p>
+  </div>
+</section>

@@ -11,7 +11,7 @@ for (const theme of ['light', 'dark'] as const) {
       // Headless Firefox reports skipped view transitions in background tabs as console errors; not a site error.
       page.on('console', (m) => { if (m.type() === 'error' && !/Skipped ViewTransition due to document being hidden/.test(m.text())) problems.push(`console error on ${page.url()}: ${m.text()}`); });
       page.on('pageerror', (e) => problems.push(`page error on ${page.url()}: ${e.message}`));
-      page.on('requestfailed', (r) => { if (!r.url().startsWith('mailto:') && r.failure()?.errorText !== 'net::ERR_ABORTED') problems.push(`request failed ${r.url()} (${r.failure()?.errorText})`); });
+      page.on('requestfailed', (r) => { if (!r.url().startsWith('mailto:') && !/ERR_ABORTED|NS_BINDING_ABORTED/.test(r.failure()?.errorText ?? '')) problems.push(`request failed ${r.url()} (${r.failure()?.errorText})`); });
       page.on('response', (r) => { if (r.status() >= 400 && !r.url().includes('TTPLISOCERT')) problems.push(`HTTP ${r.status()} ${r.url()}`); });
       for (const route of ROUTES) {
         const res = await page.goto(pageUrl(route));

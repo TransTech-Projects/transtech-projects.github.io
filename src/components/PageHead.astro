@@ -2,7 +2,7 @@
 import Icon from './Icon.astro';
 import { url, type Link } from '../lib/content';
 type Crumb = { label: string; href?: string; sentence?: boolean };
-const { crumbs, title, sub, showcase } = Astro.props as { crumbs: Crumb[]; title: string; sub?: string; showcase?: Link };
+const { crumbs, title, sub, showcase, profile } = Astro.props as { crumbs: Crumb[]; title: string; sub?: string; showcase?: Link; profile?: Link };
 ---
 <section class="page-head grid-paper">
   <div class="wrap">
@@ -19,7 +19,12 @@ const { crumbs, title, sub, showcase } = Astro.props as { crumbs: Crumb[]; title
     </nav>
     <div class="title-row">
       <h1 class="page-title">{title}{sub && <span class="page-sub">{sub}</span>}</h1>
-      {showcase && <a class="btn btn--primary" href={url(showcase.href)}><span class="case-sentence">{showcase.label}</span><Icon name="arrow" /></a>}
+      {(showcase || profile) && (
+        <p class="head-actions">
+          {profile && <a class="btn btn--ghost" href={url(profile.href)}><Icon name="profile" />{profile.label}</a>}
+          {showcase && <a class="btn btn--primary" href={url(showcase.href)} aria-label="Showcase"><span class="case-sentence">{showcase.label}</span><Icon name="arrow" /></a>}
+        </p>
+      )}
     </div>
     <div class="dim-line" aria-hidden="true"></div>
   </div>

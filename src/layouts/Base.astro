@@ -53,6 +53,8 @@ const org = {
           r.dataset.theme = t === 'dark' || t === 'light' ? t : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
         }
         apply();
+        // the hero's drawing-in sequence plays once per visit
+        try { if (sessionStorage.getItem('ttpl-intro')) r.classList.add('no-intro'); else sessionStorage.setItem('ttpl-intro', '1'); } catch (e) {}
         addEventListener('pageshow', function (e) { if (e.persisted) apply(); });
         addEventListener('storage', function (e) { if (e.key === 'ttpl-theme') apply(); });
       })();

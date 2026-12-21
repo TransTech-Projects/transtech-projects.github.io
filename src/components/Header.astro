@@ -1,6 +1,6 @@
 ---
 import Icon from './Icon.astro';
-import { site, url, imgHtml, nav } from '../lib/content';
+import { site, url, imgHtml, nav, pageByRoute } from '../lib/content';
 import { MENUS, navOwner } from '../lib/nav';
 
 const { route } = Astro.props as { route: string };
@@ -21,6 +21,11 @@ const withShowcase = (list: typeof nav) => list.flatMap((n) => (n.href === '/cus
 const desktopNav = withShowcase(nav.filter((n) => n.href !== '/contact'));
 const mobileNav = withShowcase(nav);
 const contact = nav.find((n) => n.href === '/contact')!;
+// tap-to-call and e-mail in the phone menu (numbers as written on the original Contact page)
+const contactItems = pageByRoute.get('/contact')!.contact!.items;
+const firstPhone = contactItems.find((i) => /tele/i.test(i.label))!.lines[0].split(', ')[0];
+const email = contactItems.find((i) => /mail/i.test(i.label))!.lines[0];
+const tel = (s: string) => 'tel:+' + s.replace(/[^0-9]/g, '');
 const key = (href: string) => href.replace(/\//g, '') || 'home';
 // The source labels are capitals ("ABOUT US"); screen readers get the same words in sentence case ("About us", not "U.S.").
 const say = (s: string) => s.charAt(0) + s.slice(1).toLowerCase();
@@ -112,7 +117,11 @@ const cur = (href: string) => (href === route ? { 'aria-current': 'page' } : {})
         );
       })}
     </ul>
-    <div class="m-actions"><a class="btn btn--primary" href={url(contact.href)} aria-label={say(contact.label)}><span class="case-sentence">{contact.label}</span></a></div>
+    <div class="m-actions">
+      <a class="btn btn--primary" href={url(contact.href)} aria-label={say(contact.label)}><span class="case-sentence">{contact.label}</span></a>
+      <a class="btn btn--ghost tel" href={tel(firstPhone)}>{firstPhone}</a>
+      <a class="btn btn--ghost" href={`mailto:${email}`}>{email}</a>
+    </div>
   </nav>
 </header>
 

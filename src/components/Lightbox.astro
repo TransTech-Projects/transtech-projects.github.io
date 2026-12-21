@@ -22,9 +22,21 @@ import Icon from './Icon.astro';
   let idx = 0;
   let opener: HTMLElement | null = null;
 
+  const stage = dlg.querySelector<HTMLElement>('[data-lb-stage]')!;
+  function fit() {
+    if (!img.naturalWidth || img.hasAttribute('data-empty')) return;
+    const cs = getComputedStyle(stage);
+    const availW = stage.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    const availH = window.innerHeight - 9 * 16;
+    const scale = Math.min(availW / img.naturalWidth, availH / img.naturalHeight, 2.5);
+    img.style.width = `${Math.round(img.naturalWidth * scale)}px`;
+  }
+  img.addEventListener('load', fit);
+  window.addEventListener('resize', fit);
   function show(i: number) {
     idx = (i + group.length) % group.length;
     const a = group[idx];
+    img.style.width = '';
     img.src = a.href;
     img.alt = a.dataset.caption || '';
     img.removeAttribute('data-empty');
