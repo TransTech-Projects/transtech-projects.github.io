@@ -77,7 +77,7 @@ npm ci
 npm run build          # static site in dist/
 npm run serve          # serve dist/ like GitHub Pages at http://localhost:4321/transtech-website/
 npm run check          # links/secret scan, HTML validation, Playwright (Chrome, Pixel 7, Firefox, WebKit, iPhone)
-npm run test:images    # served images vs. the captured originals (needs the capture folder)
+CAPTURE_DIR=<capture>/extracted npm run test:images   # served images vs. the captured originals
 npm run lighthouse     # Lighthouse on representative pages
 ```
 

@@ -6,7 +6,7 @@ import path from 'node:path';
 import sharp from 'sharp';
 import * as cheerio from 'cheerio';
 
-const CAP = path.resolve(process.argv[2] || '../ttpl-capture/extracted');
+const CAP = path.resolve(process.argv[2] || process.env.CAPTURE_DIR || '../ttpl-capture/extracted');
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const DIST = path.join(ROOT, 'dist');
 const BASE = (process.env.BASE_PATH ?? '/transtech-website').replace(/\/$/, '');

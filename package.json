@@ -17,7 +17,7 @@
     "validate:html": "html-validate \"dist/**/*.html\"",
     "test": "playwright test",
     "lighthouse": "node tools/lighthouse.mjs",
-    "test:images": "node tools/test-images.mjs ../ttpl-capture/extracted",
+    "test:images": "node tools/test-images.mjs \"$CAPTURE_DIR\"",
     "check": "npm run check:dist && npm run validate:html && npm test"
   },
   "dependencies": {
