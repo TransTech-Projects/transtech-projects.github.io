@@ -112,10 +112,12 @@ test('page figures open in the lightbox @all', async ({ page }) => {
   await expect(page.locator('dialog.lightbox')).toBeHidden();
 });
 
-test('contact form: validation message, then a pre-filled email, never the old endpoint @all', async ({ page }) => {
-  const endpointCalls: string[] = [];
-  await page.route('**/*azurewebsites.net/**', (r) => { endpointCalls.push(r.request().url()); return r.abort(); });
+test('contact form: validation messages, then a preview notice; nothing is sent @all', async ({ page }) => {
+  const outgoing: string[] = [];
+  page.on('request', (r) => { if (r.method() !== 'GET' || /^mailto:/.test(r.url()) || /azurewebsites\.net/.test(r.url())) outgoing.push(r.url()); });
+  await page.route('**/*azurewebsites.net/**', (r) => { outgoing.push(r.request().url()); return r.abort(); });
   await page.goto(pageUrl('/contact'));
+  const startUrl = page.url();
   await page.getByRole('button', { name: 'Submit' }).click();
   const status = page.locator('[data-status]');
   const alertBox = page.locator('[data-alert]');
@@ -132,21 +134,12 @@ test('contact form: validation message, then a pre-filled email, never the old e
   await expect(alertBox).toHaveText('Please enter a valid email address.');
   await expect(page.locator('#e-emailAddress')).toHaveText('Please enter a valid email address.');
   await page.locator('#f-emailAddress').fill('test@example.com');
-  // capture the mailto navigation instead of opening an email app
-  await page.evaluate(() => {
-    const loc = window.location;
-    (window as any).__mailto = null;
-    Object.defineProperty(window, 'location', { configurable: true, value: new Proxy(loc, { set(_t, p, v) { if (p === 'href') { (window as any).__mailto = v; return true; } return Reflect.set(loc, p, v); }, get(t, p) { const v = Reflect.get(t, p); return typeof v === 'function' ? v.bind(t) : v; } }) });
-  }).catch(() => {});
-  const mailto = page.waitForEvent('request', { predicate: (r) => r.url().startsWith('mailto:'), timeout: 3000 }).then((r) => r.url()).catch(() => null);
   await page.getByRole('button', { name: 'Submit' }).click();
-  await expect(status).toContainText('Your email app should open');
-  const href = (await page.evaluate(() => (window as any).__mailto)) || (await mailto);
-  if (href) {
-    expect(href).toContain('mailto:info@transtechprojects.com');
-    expect(decodeURIComponent(href)).toContain('Company: Example Co');
-  }
-  expect(endpointCalls).toEqual([]);
+  await expect(status).toHaveText(/^This is a design preview, so the form does not send messages\. To reach Trans Tech Projects, email info@transtechprojects\.com\.$/);
+  await expect(alertBox).toBeEmpty();
+  await page.waitForTimeout(500);
+  expect(page.url()).toBe(startUrl);
+  expect(outgoing).toEqual([]);
 });
 
 test.describe('without JavaScript @all', () => {

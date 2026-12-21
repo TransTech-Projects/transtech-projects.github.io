@@ -24,7 +24,7 @@ builds and tests in both and deploys only from the mirror.
 - **Showcase.** Galleries with captions and a full-screen viewer (keyboard, swipe); page images and the offshore
   infographic open full size too.
 - **Speed and quality.** Static HTML, responsive WebP images (the 18.5 MB of originals ship as small, sharp renditions),
-  self-hosted fonts, no layout shift. Lighthouse (mobile): performance 93–100, accessibility 100, best practices 100.
+  self-hosted fonts, no layout shift. Lighthouse (mobile): performance 99–100, accessibility 100, best practices 100.
 - **Accessibility.** Real headings and landmarks, labelled form fields with per-field error messages, keyboard-operable
   menus and viewer (the open mobile menu is modal), visible focus, no clipping at 400% zoom, reduced-motion support,
   alt text on content images; axe reports no serious or critical issues.
@@ -51,6 +51,8 @@ Original wording is kept exactly, including these spellings, which the client ma
   25-year emblem and the logo the original used on its orange banner, are shown.
 - "Contact us" is the header's main button and "Showcase" (a button on every original page) is in the main menu;
   every original page still has its own Showcase button where it had one.
+- On the preview the contact form validates but sends nothing: a valid submit only shows a notice with the company's
+  e-mail address. Production mode sends to the endpoint the current site uses (see below).
 - The contact form states that all fields are required and names any that are missing; the original message
   ("All fileds are required to send mail") is kept as its first sentence.
 
